@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Artin's primitive root conjecture (unconditional, via OpenAI's Lean proof of ERH)"
+  description: >-
+    A Lean 4 proof, with no hypotheses, of the four statements of Artin's primitive root conjecture
+    that formal-conjectures lists as open (FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean:
+    artin_primitive_roots.parts.i, parts.ii and the two odd-power variants), copied verbatim. The
+    proof composes Skyler Niedzielski's Lean proof of Hooley's theorem from HooleyHypothesis
+    (PALOMAR-2026-12-09-000042; files under FormalConjecturesProofs/, Apache-2.0) with OpenAI's Lean
+    proof of the extended Riemann hypothesis for all Dedekind zeta functions
+    (OAI.NumberTheory.ERH.extended_riemann_hypothesis, github.com/openai/math commit
+    0a7d702ba75db81ba09de7600adeefcd637588c1; files under OAI/, Apache-2.0), ported from Lean v4.34.1
+    to Lean and Mathlib v4.36.0 (PORTING.patch for the abc part, PORTING-ERH.patch for the rest:
+    proof-level changes only).
+  authors:
+    - "Mark Vladimir Prizmic"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mark Vladimir Prizmic"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11N37", "11R42"]
+
+sources:
+  - title: "On Artin's conjecture"
+    authors:
+      - "Christopher Hooley"
+    type: "article"
+    location: "Journal fur die reine und angewandte Mathematik 225 (1967), 209-220"
+    relationship: "independently-proves"
+    note: "Proves Artin's conjecture assuming GRH for the Kummer fields; formalized by Niedzielski (FormalConjecturesProofs/)."
+  - title: "The extended Riemann hypothesis for Dedekind zeta functions"
+    authors:
+      - "OpenAI"
+    type: "preprint"
+    location: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026"
+    relationship: "other"
+    note: "Manuscript accompanying OpenAI's Lean proof of ERH (files under OAI/); not refereed. The Lean proof is checked by the kernel here."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean"
+    relationship: "other"
+    note: "formal-conjectures statements (research open); copied verbatim in Challenge.lean."
+  - id: "PALOMAR-2026-12-09-000042"
+    relationship: "builds-on"
+    note: "Niedzielski's proof of the four conditional statements from HooleyHypothesis, included under FormalConjecturesProofs/ (3 files with proof-level changes for Mathlib v4.36)."
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: "builds-on"
+    note: "OpenAI's Lean proof of ERH, included under OAI/ and ported to Lean v4.36.0."
+
+status:
+  scope: "Formalized: all four research-open Artin statements of formal-conjectures, with no hypothesis."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (claude.ai) with a Lean 4 toolchain in a cloud workspace"
+      tool_setup: >-
+        An AI agent ported the 838 additional OpenAI modules that ERH needs (and 3 of Niedzielski's files)
+        to Lean and Mathlib v4.36.0, wrote the bridge, and compiled the result with lake.
+      cost:
+        wall_time: "about 3 hours"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace, 2 CPU cores"
+      prompting_notes: "The maintainer asked for Artin's conjecture to be made unconditional with OpenAI's ERH, and approved publication."
+  spend_usd: "subscription-based"
+  notes: "All Lean code is checked by the Lean kernel; there was no line-by-line human review. The port changes proofs only, never statements."
+
+fidelity:
+  divergences: "None. The four statements and their definitions are those of formal-conjectures."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: "lake build with Lean and Mathlib v4.36.0 succeeds; #print axioms gives propext, Classical.choice and Quot.sound for all four theorems and for OAI.NumberTheory.ERH.extended_riemann_hypothesis."
+
+alignment:
+  namespace: "ArtinPrimitiveRootsConjecture"
+  statements:
+    - source: "formal-conjectures artin_primitive_roots.parts.i"
+      lean: "ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i"
+      module: "Solution"
+      status: "proved"
+    - source: "formal-conjectures artin_primitive_roots.parts.ii"
+      lean: "ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.ii"
+      module: "Solution"
+      status: "proved"
+    - source: "formal-conjectures artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one"
+      lean: "ArtinPrimitiveRootsConjecture.artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one"
+      module: "Solution"
+      status: "proved"
+    - source: "formal-conjectures artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one"
+      lean: "ArtinPrimitiveRootsConjecture.artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "Skyler Niedzielski (Lean proof of Hooley's theorem); OpenAI (Lean proof of ERH); Mathlib; the formal-conjectures project."

@@ -1,0 +1,1216 @@
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/Gain/Variation.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/Gain/Variation.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib
++
+ public import Mathlib.Analysis.Convex.Deriv
+ import Mathlib.Analysis.Calculus.Rademacher
+ 
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/MaskPrice/Basic.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/MaskPrice/Basic.lean
+@@ -41,7 +41,7 @@
+     ((Bose.empty R V).masks M (fun i => Signal.C (x i))).press P t
+       (BoseWeight.rename Sum.inl 1) ≠ ⊤ := by
+   induction h : Nat.card α using Nat.strong_induction_on generalizing α with
+-  | h n ih =>
++  | ind n ih =>
+     cases isEmpty_or_nonempty α with
+     | inl _ =>
+       rw [Bose.press_masks_empty _ _ ht, (Bose.Law.at_scale P ht).press_empty]
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Angular/Radial.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Angular/Radial.lean
+@@ -60,11 +60,11 @@
+     have : ¬ a < ρ (r • x) := by
+       rw [hom r hr]
+       exact not_lt_of_ge ((mul_nonpos_of_nonneg_of_nonpos hr.le h).trans ha.le)
+-    exact eq_false this
++    exact iff_of_false this (Set.notMem_empty r)
+   · rw [max_eq_left h.le, ← inv_div, ← rayMeasure_Ioi (div_pos ha h)]
+     refine measure_congr ?_
+     filter_upwards [ae_pos_ray] with r hr
+-    change (a < ρ (r • x)) = (a / ρ x < r)
++    change a < ρ (r • x) ↔ a / ρ x < r
+     rw [hom r hr, div_lt_iff₀ h]
+ 
+ open scoped Topology in
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean
+@@ -75,6 +75,7 @@
+   have he := AlgHom.IsArithFrobAt.apply_of_pow_eq_one hg
+     hz.toInteger_isPrimitiveRoot.pow_eq_one hn
+   rw [← hw.over] at he
++  rw [← Ideal.absNorm_eq_natCard] at he
+   change g • hz.toInteger = hz.toInteger ^ v.asIdeal.absNorm at he
+   rw [v.absNorm_of_rank_one (Module.finrank_self ℚ)] at he
+   have hpow : g (zeta q ℚ F) = zeta q ℚ F ^ v.resPrime.val := by
+@@ -234,7 +235,7 @@
+   let f := RingOfIntegers.mapRingEquiv e
+   let r := f.symm.idealComapOrderIso.toEquiv
+   have he (I) : I.absNorm = (r I).absNorm := by
+-    rw [Ideal.absNorm_apply, Ideal.absNorm_apply]
++    rw [Ideal.absNorm_eq_natCard, Ideal.absNorm_eq_natCard]
+     exact Nat.card_congr (Ideal.quotientEquiv I (r I) f (Ideal.map_comap_of_equiv f).symm).toEquiv
+   exact congrArg LSeries (funext fun n => congrArg Nat.cast
+     (Nat.card_congr (r.subtypeEquiv (fun I => by rw [he]))))
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/Galois.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/Galois.lean
+@@ -70,6 +70,11 @@
+     IsArithFrobAt (𝓞 k) g (finPlaceEquiv e.top w).asIdeal ↔
+     IsArithFrobAt (𝓞 K) (e.gal g) w.asIdeal := by
+   change (∀ x : 𝓞 l,
++      g • x - x ^ Nat.card (𝓞 k ⧸ (finPlaceEquiv e.top w).asIdeal.under (𝓞 k)) ∈
++        (finPlaceEquiv e.top w).asIdeal) ↔
++    (∀ x : 𝓞 L, (e.gal g) • x - x ^ Nat.card (𝓞 K ⧸ w.asIdeal.under (𝓞 K)) ∈ w.asIdeal)
++  rw [← Ideal.absNorm_eq_natCard, ← Ideal.absNorm_eq_natCard]
++  change (∀ x : 𝓞 l,
+       g • x - x ^ ((finPlaceEquiv e.top w).comap
+         (algebraMap k l)).asIdeal.absNorm ∈ (finPlaceEquiv e.top w).asIdeal) ↔ _
+   rw [congruence, below, absNorm_finPlaceEquiv]
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/Hecke.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/Hecke.lean
+@@ -46,15 +46,22 @@
+ /-- Canonical comparison on local fields by continuity. -/
+ def finiteMap : v.place.Completion →+* v.adicCompletion K :=
+   (UniformSpace.Completion.extensionHom _ (continuous_finiteSeed v)).comp
+-    v.place.completionEquiv.toRingHom
++    (AbsoluteValue.Completion.toCompletion.comp v.place.completionEquiv.toRingHom)
+ 
+ lemma finiteMap_algebraMap (x : K) :
+-    finiteMap v (algebraMap K _ x) = algebraMap K _ x :=
+-  UniformSpace.Completion.extensionHom_coe _ (continuous_finiteSeed v) (.toAbs _ x)
++    finiteMap v (algebraMap K _ x) = algebraMap K _ x := by
++  change UniformSpace.Completion.extensionHom _ (continuous_finiteSeed v)
++    (AbsoluteValue.Completion.toCompletion
++      (v.place.completionEquiv (v.place.completionEquiv.symm
++        (algebraMap K v.place.abv.Completion x)))) = _
++  rw [RingEquiv.apply_symm_apply]
++  erw [AbsoluteValue.Completion.toCompletion_algebraMap]
++  exact UniformSpace.Completion.extensionHom_coe _ (continuous_finiteSeed v) (.toAbs _ x)
+ 
+-lemma continuous_finiteMap : Continuous (finiteMap v) :=
+-  (UniformSpace.Completion.continuous_extension (f := finiteSeed v)).comp
+-    v.place.completionEquiv_isometry.continuous
++lemma continuous_finiteMap : Continuous (finiteMap v) := by
++  have h1 := AbsoluteValue.Completion.continuous_toCompletion (v := v.place.abv)
++  have h2 := v.place.completionEquiv_isometry.continuous
++  exact (UniformSpace.Completion.continuous_extension (f := finiteSeed v)).comp (h1.comp h2)
+ 
+ lemma norm_finiteMap (x) : ‖finiteMap v x‖ = ‖x‖ ^ v.deg := by
+   refine v.place.denseRange_algebraMap.induction_on x
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Exchange/Coeff.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Exchange/Coeff.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib
++
+ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Split
+ public import Mathlib.RingTheory.PowerSeries.Exp
+ import Mathlib.Algebra.MvPolynomial.Coeff
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Exchange/TagPressure.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Exchange/TagPressure.lean
+@@ -189,7 +189,7 @@
+     D.Rel (familyPress T w (fun i => (F i).mask) z)
+       (familyPress T w (fun i => D.lower (F i) (n i)) z) := by
+   induction hc : Nat.card ι using Nat.strong_induction_on generalizing ι X with
+-  | h c ih =>
++  | ind c ih =>
+     cases isEmpty_or_nonempty ι with
+     | inl _ =>
+       exact Rel.mono hw.balanced
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Mask/Compare.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Mask/Compare.lean
+@@ -26,7 +26,7 @@
+ 
+ lemma press_le_normPress : T.press P t w ≤ T.normPress P t M x w := by
+   induction h : Nat.card α using Nat.strong_induction_on generalizing X α with
+-  | h n ih =>
++  | ind n ih =>
+     cases isEmpty_or_nonempty α with
+     | inl _ => exact le_of_eq (T.normPress_empty P ht w M x).symm
+     | inr hα =>
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Mask/Envelope.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Mask/Envelope.lean
+@@ -131,7 +131,7 @@
+       ((M i).profile ≤ g ∨ ∃ j, x i = z j ∧ ∀ p, (M i).profile p ≤ g p + b j p)) :
+     T.normPress P t M x w ≤ T.press P t w + (↑(∑ j, ∫ p, b j p ∂bose t) : EReal) := by
+   induction h : Nat.card α using Nat.strong_induction_on generalizing X α b with
+-  | h n ih =>
++  | ind n ih =>
+     cases isEmpty_or_nonempty α with
+     | inl _ =>
+       rw [normPress_empty _ _ ht]
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Mask/ProofModel.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Mask/ProofModel.lean
+@@ -165,7 +165,7 @@
+       ∑ y, S.scalar (r y) (d y) := by
+   classical
+   induction h : Nat.card Y using Nat.strong_induction_on generalizing Y with
+-  | h n ih =>
++  | ind n ih =>
+     cases isEmpty_or_nonempty Y with
+     | inl _ => rw [S.cost_empty, Fintype.sum_empty]
+     | inr hY =>
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Mask/ProofRegular.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Mask/ProofRegular.lean
+@@ -69,7 +69,7 @@
+ lemma scalar_finite (c : Pair) (a : I → Pair) (ha : ∀ i, Below (a i) c) :
+     S.scalar c a < ⊤ := by
+   induction h : Nat.card I using Nat.strong_induction_on generalizing I with
+-  | h n ih =>
++  | ind n ih =>
+     cases isEmpty_or_nonempty I with
+     | inl _ =>
+       rw [S.scalar_base _ _ isEmptyElim]
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Tag/ArtinHasse.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Tag/ArtinHasse.lean
+@@ -27,9 +27,9 @@
+     (hz : ∀ i < n, coeff i f = 0) :
+     coeff n (f * g) = coeff n f * constantCoeff g := by
+   rw [coeff_mul, Finset.sum_eq_single_of_mem (n, 0) (by simp)]
+-  · simp
++  · exact congrArg _ (PowerSeries.coeff_zero_eq_constantCoeff_apply g)
+   · rintro ⟨i, j⟩ hij hn
+-    simp only [Finset.mem_antidiagonal] at hij
++    have hij' : i + j = n := Finset.HasAntidiagonal.mem_antidiagonal.mp hij
+     rw [hz, zero_mul]
+     simp only [Ne, Prod.mk.injEq] at hn
+     change i < n
+@@ -79,7 +79,7 @@
+     (n : ℕ) :
+     ∃ a, φ a = coeff n f := by
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+     rcases n.eq_zero_or_pos with rfl | hn
+     · exact ⟨1, by simp [h0]⟩
+     -- Lift the preceding coefficients.
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Tag/Valuation.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Tag/Valuation.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib
++
+ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Tag.Data
+ public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
+ public import Mathlib.Algebra.Order.AbsoluteValue.Basic
+@@ -50,7 +52,7 @@
+   conv_lhs => rw [← Nat.ordProj_mul_ordCompl_eq_self n p]
+   rw [Nat.cast_mul, map_mul, av_natCast_of_not_dvd hp.out hv hv'
+     (Nat.not_dvd_ordCompl hp.out hn), mul_one, Nat.cast_pow, map_pow,
+-    Nat.factorization_def _ hp.out]
++    Nat.factorization_def _ hp.out, Nat.padicValNat_def]
+ 
+ end
+ 
+@@ -63,16 +65,19 @@
+ 
+ lemma defect_nonneg (j : ℕ) : 0 ≤ defect p j := by
+   by_cases hj : j = 0
+-  · simp [hj, defect]
++  · simp [hj, defect, Nat.padicValNat_def]
+   unfold defect
+   rw [sub_nonneg, le_div_iff₀' (sub_pos.mpr (by exact_mod_cast hp.out.one_lt) :
+     0 < (p : ℝ) - 1)]
+   rw [← Nat.cast_one (R := ℝ), ← Nat.cast_sub hp.out.one_lt.le]
+-  exact_mod_cast (sub_one_mul_padicValNat_factorial_lt_of_ne_zero p hj).le
++  have key := (sub_one_mul_padicValNat_factorial_lt_of_ne_zero p hj).le
++  rw [← Nat.padicValNat_def] at key
++  exact_mod_cast key
+ 
+ lemma defect_div (j : ℕ) :
+     defect p j = defect p (j / p) + ((j % p : ℕ) : ℝ) / ((p : ℝ) - 1) := by
+   unfold defect
++  simp only [Nat.padicValNat_def]
+   rw [← padicValNat_mul_div_factorial (p := p) j, padicValNat_factorial_mul,
+     Nat.cast_add]
+   have h : 1 < (p : ℝ) := by exact_mod_cast hp.out.one_lt
+@@ -86,7 +91,7 @@
+     defect p j ≤ ε * j + 2 / ε := by
+   have hp2 : (2 : ℝ) ≤ p := by exact_mod_cast hp.out.two_le
+   induction j using Nat.strong_induction_on with
+-  | h j ih =>
++  | ind j ih =>
+     rcases le_or_gt (j : ℝ) (2 / ε) with hj | hj
+     · refine le_trans ?_ (le_add_of_nonneg_left (mul_nonneg hε.le (Nat.cast_nonneg _)))
+       exact ((sub_le_self _ (Nat.cast_nonneg _)).trans
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Geometry/Base.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Geometry/Base.lean
+@@ -38,7 +38,7 @@
+   coe := carrier
+   coe_injective K L h := by cases K; cases L; congr
+ 
+-instance : PartialOrder Cell := .ofSetLike _ _
++instance : PartialOrder Cell := .ofSetLike _
+ 
+ variable (K L : Cell)
+ 
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/Digit/Box.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/Digit/Box.lean
+@@ -50,7 +50,7 @@
+     (f : 𝓞 K →+* ZMod m) (he : f x = f y) : x = y := by
+   apply hx.eq_of_sub_mem hy (I := RingHom.ker f) _ (by rw [RingHom.mem_ker, map_sub, he, sub_self])
+   have e : Ideal.absNorm (RingHom.ker f) = m :=
+-    (Nat.card_congr
++    (Ideal.absNorm_eq_natCard _).trans <| (Nat.card_congr
+       (RingHom.quotientKerEquivOfSurjective (ZMod.ringHom_surjective f)).toEquiv).trans
+       (Nat.card_zmod _)
+   rw [e]
+@@ -71,14 +71,14 @@
+   have hi : Real.exp (finrank ℚ K * (h + Real.log 2)) < Ideal.absNorm I := by
+     rw [e, Nat.cast_pow, Real.exp_nat_mul, Real.exp_add, Real.exp_log (by norm_num), mul_comm]
+     exact pow_lt_pow_left₀ hm (by positivity) Module.finrank_pos.ne'
+-  have : Finite (𝓞 K ⧸ I) := Nat.card_pos_iff.mp (show 0 < Ideal.absNorm I from
+-    Nat.cast_pos.mp ((Real.exp_pos _).trans hi)) |>.2
++  have : Finite (𝓞 K ⧸ I) := Nat.card_pos_iff.mp ((Ideal.absNorm_eq_natCard I) ▸ (show 0 < Ideal.absNorm I from
++    Nat.cast_pos.mp ((Real.exp_pos _).trans hi))) |>.2
+   let f : WidthBox K h → 𝓞 K ⧸ I := fun x => Ideal.Quotient.mk I x.val
+   have hinj : Function.Injective f := fun x y he =>
+     Subtype.ext (x.prop.eq_of_sub_mem y.prop hi (Ideal.Quotient.eq.mp he))
+   refine ⟨Finite.of_injective f hinj, ?_⟩
+   have hc : Nat.card (WidthBox K h) ≤ Ideal.absNorm I :=
+-    show _ ≤ Nat.card (𝓞 K ⧸ I) from Nat.card_le_card_of_injective f hinj
++    (Ideal.absNorm_eq_natCard I) ▸ Nat.card_le_card_of_injective f hinj
+   refine (Nat.cast_le.mpr hc).trans ?_
+   rw [e, Nat.cast_pow]
+   exact pow_le_pow_left₀ (by positivity)
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/Digit/Exists.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/Digit/Exists.lean
+@@ -35,11 +35,12 @@
+     intro n
+     rw [← map_natCast (Ideal.Quotient.mk I), Ideal.Quotient.eq_zero_iff_mem,
+       ← map_natCast (algebraMap ℤ (𝓞 K)), ← v.intValuation_le_pow_iff_mem,
+-      ← intValuation_liesOver w v, Ideal.ramificationIdx'_eq_ramificationIdx _ _ w.ne_bot,
++      ← intValuation_liesOver w v,
+       he, pow_one, w.intValuation_le_pow_iff_mem, hw, Ideal.span_singleton_pow,
+       Ideal.mem_span_singleton]
+     norm_cast
+-  have hc : Nat.card (𝓞 K ⧸ I) = q ^ j := map_pow Ideal.absNorm _ j
++  have hc : Nat.card (𝓞 K ⧸ I) = q ^ j :=
++    (Ideal.absNorm_eq_natCard I).symm.trans (map_pow Ideal.absNorm _ j)
+   have : Finite (𝓞 K ⧸ I) := (Nat.card_pos_iff.mp (hc.symm ▸ pow_pos hp.pos j)).2
+   let := Fintype.ofFinite (𝓞 K ⧸ I)
+   rw [Nat.card_eq_fintype_card] at hc
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/FrobAPI.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/FrobAPI.lean
+@@ -106,7 +106,7 @@
+   have := Ideal.finiteQuotientOfFreeOfNeBot v.asIdeal v.ne_bot
+   let := Fintype.ofFinite (𝓞 K ⧸ v.asIdeal)
+   have hc : Fintype.card (𝓞 K ⧸ v.asIdeal) = v.resPrime.val ^ v.f := by
+-    rw [← Nat.card_eq_fintype_card]
++    rw [← Nat.card_eq_fintype_card, ← Ideal.absNorm_eq_natCard]
+     exact v.absNorm_eq
+   simp only [← Ideal.Quotient.eq, map_pow]
+   constructor
+@@ -141,7 +141,7 @@
+   let := Fintype.ofFinite (𝓞 K ⧸ v.asIdeal)
+   have hc : Fintype.card (𝓞 K ⧸ v.asIdeal) = p.val := by
+     rw [← Nat.card_eq_fintype_card]
+-    change Ideal.absNorm v.asIdeal = _
++    rw [← Ideal.absNorm_eq_natCard]
+     rw [v.absNorm_eq, hf, pow_one, he]
+   exact ⟨(ZMod.ringEquivOfPrime _ p.property hc).symm.toRingHom.comp (Ideal.Quotient.mk _)⟩
+ 
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/FrobRestrict.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/FrobRestrict.lean
+@@ -36,17 +36,22 @@
+ 
+ variable [IsGalois ℚ K] {v : FinPlace K} {g h : Gal(K/ℚ)}
+ 
++private lemma card_under_int (v : FinPlace K) :
++    Nat.card (ℤ ⧸ v.asIdeal.under ℤ) = v.resPrime.val := by
++  rw [FinPlace.under_int]
++  exact (Nat.card_congr (Int.quotientSpanNatEquivZMod _).toEquiv).trans (Nat.card_zmod _)
++
+ public lemma exists_isFrob (hv : v.e = 1) :
+     ∃ g, IsFrob v g := by
+   have := Ideal.finiteQuotientOfFreeOfNeBot v.asIdeal v.ne_bot
+   obtain ⟨g, hg⟩ := IsArithFrobAt.exists_of_isInvariant ℤ Gal(K/ℚ) v.asIdeal
+-  exact ⟨g, hv, hg⟩
++  exact ⟨g, hv, fun x => by have := hg x; rwa [card_under_int] at this⟩
+ 
+ public lemma IsFrob.unique (hg : IsFrob v g) (hh : IsFrob v h) :
+     g = h := by
+   have : Algebra.IsUnramifiedAt ℤ v.asIdeal := Ideal.ramificationIdx_eq_one_iff.mp hg.1
+-  have hg' : IsArithFrobAt ℤ g v.asIdeal := hg.2
+-  have hh' : IsArithFrobAt ℤ h v.asIdeal := hh.2
++  have hg' : IsArithFrobAt ℤ g v.asIdeal := fun x => by rw [card_under_int]; exact hg.2 x
++  have hh' : IsArithFrobAt ℤ h v.asIdeal := fun x => by rw [card_under_int]; exact hh.2 x
+   have he := hg'.eq_of_isUnramifiedAt hh' (v.asIdeal.primeCompl_le_nonZeroDivisors)
+   have : FaithfulSMul Gal(K/ℚ) (𝓞 K) := IsGaloisGroup.faithful ℤ
+   exact FaithfulSMul.eq_of_smul_eq_smul fun x : 𝓞 K => DFunLike.congr_fun he x
+@@ -56,6 +61,7 @@
+     (x : Gal(K/k)) (hx : IsArithFrobAt (𝓞 k) x v.asIdeal) :
+     g = x.restrictScalars ℚ := by
+   have hc : Nat.card (𝓞 k ⧸ v.asIdeal.under (𝓞 k)) = v.resPrime.val := by
++    rw [← Ideal.absNorm_eq_natCard]
+     change Ideal.absNorm (v.comap (algebraMap k K)).asIdeal = _
+     rw [FinPlace.absNorm_eq, hf, FinPlace.resPrime_comap, pow_one]
+   refine hg.unique ⟨hg.1, fun y => ?_⟩
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Resonance/Secant/Accounting.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Resonance/Secant/Accounting.lean
+@@ -60,7 +60,7 @@
+   have hs := abs_le.mp ((P.norm_apply_le 0).trans_eq hP)
+   have hr := abs_le.mp ((P.norm_apply_le 1).trans_eq hP)
+   have hm : 0 ≤ mirrorTerm P :=
+-    Set.indicator_nonneg (fun _ h => sub_nonneg.mpr h.2.le) _
++    by apply Set.indicator_nonneg; intro _ h; exact sub_nonneg.mpr h.2.le
+   have hm' (h : 0 < P 0) : P 1 - P 0 ≤ mirrorTerm P := by
+     rcases le_or_gt (P 1) (P 0) with e | e
+     · exact le_trans (sub_nonpos.mpr e) hm
+@@ -188,7 +188,7 @@
+     simp [f, Set.indicator_apply, hap, mul_ite, mul_left_comm r]
+   have hz (P : Plane) (h : rho p P ≤ 0) : f P = 0 := by
+     rw [rho_zero p h]
+-    exact Set.indicator_of_notMem (fun h => (lt_irrefl 0) h.1) _
++    apply Set.indicator_of_notMem; intro h; exact (lt_irrefl 0) h.1
+   have ms : MeasurableSet (rho p ⁻¹' band p) := (continuous_rho p).measurable measurableSet_Icc
+   obtain ⟨hi, he⟩ := shell_integral_of_integrable (by linarith [p.eta_pos]) (endpoints p)
+     (continuous_rho p).measurable mf ii (fun r hr => rho_smul p r hr.le) hh hz
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Resonance/Secant/Budget.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Resonance/Secant/Budget.lean
+@@ -210,7 +210,7 @@
+   exact h.1
+ 
+ lemma gain_nonneg : 0 ≤ gain p P :=
+-  Set.indicator_nonneg (fun _ h =>
++  Set.indicator_nonneg (s := target p) (fun _ h =>
+     mul_nonneg (mul_nonneg (mul_nonneg p.c_pos.le p.sigma_pos.le) (beta_nonneg p))
+       h.2.1.le) _
+ 
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/TensorRate/Compactness.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/TensorRate/Compactness.lean
+@@ -23,7 +23,7 @@
+ 
+ lemma continuous_of {A : Type*} [TopologicalSpace A] {f : A → Point K S}
+     (h : ∀ x, Continuous (fun a => f a x)) : Continuous f :=
+-  IsInducing.subtypeVal.continuous_iff.mpr (continuous_pi h)
++  continuous_induced_rng.mpr (continuous_pi h)
+ 
+ instance : T2Space (Point K S) := inferInstanceAs (T2Space {p : Obj K S → ℝ // IsPoint p})
+ 
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/TensorRate/NoFork.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/TensorRate/NoFork.lean
+@@ -153,7 +153,7 @@
+     (hz : Arm p x y z (i*h)) (hw : Arm p x y w (j*h)) :
+     p.d z w ^ 2 ≤ ((i:ℝ)*h - j*h)^2 + ((i:ℝ)+j) * h^2 := by
+   induction n using Nat.strong_induction_on generalizing i j S x y z w with
+-  | h n ih =>
++  | ind n ih =>
+     cases i
+     · simp only [Nat.cast_zero,zero_mul,zero_sub,neg_sq,zero_add] at hz ⊢
+       apply le_add_of_le_of_nonneg _ (by positivity)
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/TensorRate/StrictComparison.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/TensorRate/StrictComparison.lean
+@@ -51,7 +51,7 @@
+   obtain ⟨m,hm⟩ := exists_nat_bound (x^d)
+   refine ⟨(m+1)*c, by positivity, fun n => ?_⟩
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+     rcases le_total n d with hn | hn
+     · refine (pow_le_pow_right₀ hx hn).trans (hm.trans ?_)
+       rw [← mul_one (m : TensorClass K S)]
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Zeta/RiemannReal.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Zeta/RiemannReal.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib
++
+ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Rational
+ import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+ 
+@@ -56,7 +58,8 @@
+     by_cases ht : t ∈ Ioi (1 : ℝ) <;> simp [f, integrand, ht]
+   constructor
+   · have := mellinConvergent_of_isBigO_rpow hloc htop (by simpa) hbot hb
+-    rw [MellinConvergent, hi, integrableOn_indicator_iff measurableSet_Ioi] at this
++    rw [MellinConvergent, hi, integrableOn_indicator_iff measurableSet_Ioi.nullMeasurableSet,
++      Set.Ioi_inter_Ioi] at this
+     simpa using this
+   · have heq : remainder = fun z ↦ mellin f (-z) := by
+       funext z
+--- a/OAI/NumberTheory/Transcendence/Arith/Adele/Ray.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Adele/Ray.lean
+@@ -66,7 +66,8 @@
+   let U i := {y | (i ∈ S → y ∈ A i) ∧ (i ∈ I → y ∈ u i)}
+   refine ⟨U, fun i => ?_, ?_, fun y hy => ?_⟩
+   · dsimp only [U]
+-    refine inter_mem ?_ (mem_of_superset (hu i) (fun _ h' _ => h'))
++    rw [Set.setOf_and]
++    refine inter_mem ?_ (mem_of_superset (hu i) (show u i ⊆ {y | i ∈ I → y ∈ u i} from fun _ h' _ => h'))
+     by_cases hi : i ∈ S
+     · exact mem_of_superset ((ha i).mem_nhds hi) (fun _ ha' _ => ha')
+     exact mem_of_superset univ_mem (fun _ _ hi' => (hi hi').elim)
+--- a/OAI/NumberTheory/Transcendence/Arith/Artin/Basic.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Artin/Basic.lean
+@@ -209,7 +209,7 @@
+   toFun f := ⟨f (1 : k), fun g => (f.map_rho g (1 : k)).symm⟩
+   invFun x := ⟨LinearMap.toSpanSingleton k A.V x.val, fun g =>
+     LinearMap.ext fun c => by
+-      change c • x.val = A.ρ g (c • x.val)
++      change (show k from c) • x.val = A.ρ g ((show k from c) • x.val)
+       rw [map_smul, x.prop g]⟩
+   left_inv f := DFunLike.ext _ _ fun c => by
+     change k at c
+--- a/OAI/NumberTheory/Transcendence/Arith/Artin/BrauerRelation.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Artin/BrauerRelation.lean
+@@ -163,7 +163,8 @@
+     have hm : (t⁻¹*g*t)^n = g^n := congrArg Subtype.val ((test _).mp hn)
+     apply hnt
+     apply Subgroup.mem_centralizer_singleton_iff.mpr
+-    rw [eq_comm, ← inv_mul_eq_iff_eq_mul, ← mul_assoc]
++    refine (?_ : g ^ n * t = t * g ^ n).symm
++    rw [← inv_mul_eq_iff_eq_mul, ← mul_assoc]
+     rw [show t⁻¹*g*t = MulAut.conj t⁻¹ g by simp, ← map_pow, MulAut.conj_apply, inv_inv] at hm
+     exact hm
+ 
+--- a/OAI/NumberTheory/Transcendence/Arith/Artin/BrauerRelative.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Artin/BrauerRelative.lean
+@@ -191,7 +191,7 @@
+   suffices ∀ n, Below M n from this _ _ (Nat.lt_succ_self _) _ hn _ hd ht
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+     intro G _ _ _ _ hlt
+     exact fun N hn d hd ht => step (ih _ hlt) N hn d hd ht
+ 
+--- a/OAI/NumberTheory/Transcendence/Arith/Artin/EulerPolynomial.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Artin/EulerPolynomial.lean
+@@ -176,7 +176,7 @@
+     induction n with
+     | zero => simp
+     | succ n ih =>
+-      rw [pow_succ',mul_apply,ih,map_smul,mem_eigenspace_iff.mp x.prop,pow_succ,smul_smul]
++      rw [pow_succ',Module.End.mul_apply,ih,LinearMap.map_smul,mem_eigenspace_iff.mp x.prop,pow_succ,smul_smul]
+   refine isOfFinOrder_iff_pow_eq_one.mpr ⟨orderOf T,h.orderOf_pos,?_⟩
+   rw [← inv_eq_one, ← inv_pow]
+   exact smul_left_injective k (Subtype.coe_ne_coe.mpr hx) (by
+--- a/OAI/NumberTheory/Transcendence/Arith/CFT/Existence.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/CFT/Existence.lean
+@@ -75,7 +75,7 @@
+   have he := (show PPlace K v.resPrime.val from ⟨v,rfl⟩).abv_ratCast (n : ℚ)
+   rw [Rat.cast_natCast, Rat.cast_natCast, Padic.norm_eq_zpow_neg_valuation
+     (Nat.cast_ne_zero.mpr (NeZero.ne n)), Padic.valuation_natCast,
+-    zpow_neg, zpow_natCast] at he
++    zpow_neg, zpow_natCast, ← Nat.padicValNat_def] at he
+   exact he
+ 
+ lemma count (v : Place K) (hζ : IsPrimitiveRoot ζ n) :
+@@ -110,7 +110,7 @@
+   rcases v with v | v
+   · exact (hv (inf_mem_places _)).elim
+   have : ¬ v.resPrime.val ∣ n := fun h => hv ((fin_mem_places v).mpr (hn h))
+-  rw [fin_abv, padicValNat.eq_zero_of_not_dvd this, pow_zero, inv_one, one_pow]
++  rw [fin_abv, Nat.padicValNat_def, padicValNat.eq_zero_of_not_dvd this, pow_zero, inv_one, one_pow]
+ 
+ variable (K s) in
+ abbrev Locals := (v : places K s) → v.val.Completionˣ
+--- a/OAI/NumberTheory/Transcendence/Arith/Local/Adic.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Local/Adic.lean
+@@ -92,7 +92,7 @@
+ theorem henselianRing (hI : I ≠ ⊤) : HenselianRing (integers K) I := by
+   have him := le_maximalIdeal hI
+   have hj : I ≤ Ideal.jacobson ⊥ := him.trans (jacobson_eq_maximalIdeal _ bot_ne_top).ge
+-  refine ⟨hj, fun f hf a ha hu => ?_⟩
++  refine ⟨by rwa [Ideal.jacobson_bot] at hj, fun f hf a ha hu => ?_⟩
+   have : IsAdicComplete (Ideal.span {f.eval a}) (integers K) :=
+     isAdicComplete_span (mem_maximalIdeal_iff_norm.mp (him ha))
+   have hl := isLocalHom_of_le_jacobson_bot I hj
+--- a/OAI/NumberTheory/Transcendence/Arith/Local/Basic.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Local/Basic.lean
+@@ -412,8 +412,8 @@
+ 
+ /-- For comparison with Mathlib's valuation normalization. -/
+ theorem cp_norm_eq_valuation (x : ℂ_[p]) : ‖x‖ = ((Valued.v x : NNReal) : ℝ) := by
+-  rw [PadicComplex.norm_eq_norm, Valuation.norm_def, PadicComplex.RankOne.hom_eq_embedding,
+-    Valuation.embedding_restrict]
++  rw [PadicComplex.norm_eq_norm, Valuation.norm_def]
++  exact congrArg _ (Valuation.embedding_restrict _ x)
+ 
+ /-- Comparison with Mathlib's ring of integers (`𝓞_ℂ_[p]`). -/
+ theorem integers_cp : integers ℂ_[p] = 𝓞_ℂ_[p] := by
+--- a/OAI/NumberTheory/Transcendence/Arith/Local/FiniteLevel.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Local/FiniteLevel.lean
+@@ -75,7 +75,7 @@
+   intro x
+   have id := placeIdentification K ι
+   have e : resCard K ι = Nat.card (𝓞 K ⧸ (finPlace L ι).asIdeal.under (𝓞 K)) := by
+-    rw [id.residue.1, ← comap_finPlace ι h]; rfl
++    rw [id.residue.1, ← comap_finPlace ι h]; exact Ideal.absNorm_eq_natCard _
+   rw [← e, ← FinPlace.abv_lt_one_iff, abv_finPlace]
+   change ‖ι (inclAlg L (restrictRel h σ x - (x:L) ^ resCard K ι))‖ < 1
+   have hx := ((id.frobenius _).mp hσ).2 _ (incl_le ι (restrictRel h σ • x))
+--- a/OAI/NumberTheory/Transcendence/Arith/Local/Frob.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Local/Frob.lean
+@@ -184,7 +184,7 @@
+   constructor
+   · intro h
+     exact splits_X_pow_nat_card_sub_X.mem_range_of_isRoot
+-      (FiniteField.X_pow_card_sub_X_ne_zero _ Finite.one_lt_card)
++      (FiniteField.X_pow_card_sub_X_ne_zero Finite.one_lt_card)
+       (i := f) (by simp [IsRoot, h])
+   · rintro ⟨y, rfl⟩
+     let := Fintype.ofFinite k
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Log.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Log.lean
+@@ -365,7 +365,7 @@
+   have he : (nsmulAddMonoidHom n).range = f.ker := by
+     have hd : (n : ℤ_[p]).valuation = m := by
+       rw [← Int.ofNat_inj, ← PadicInt.valuation_coe, PadicInt.coe_natCast,
+-        Padic.valuation_natCast]
++        Padic.valuation_natCast, ← Nat.padicValNat_def]
+     ext x
+     change _ ↔ x ∈ RingHom.ker (PadicInt.toZModPow m)
+     rw [PadicInt.ker_toZModPow, Ideal.mem_span_singleton]
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Residue.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Residue.lean
+@@ -62,7 +62,7 @@
+     RingHom.quotientKerEquivOfSurjective_apply_mk]
+ 
+ lemma card_res : Nat.card (res v.place.Completion) = v.asIdeal.absNorm :=
+-  Nat.card_congr v.residueEquiv.toEquiv.symm
++  (Nat.card_congr v.residueEquiv.toEquiv.symm).trans (Ideal.absNorm_eq_natCard _).symm
+ 
+ end FinPlace
+ 
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Unramified.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Unramified.lean
+@@ -39,7 +39,7 @@
+ local instance fintResInst : Finite (𝓞 L ⧸ w.asIdeal) := by
+   have h : 0 < w.asIdeal.absNorm := by
+     rw [absNorm_eq]; exact pow_pos w.resPrime.property.pos _
+-  exact (Nat.card_pos_iff.mp (show 0 < Nat.card (𝓞 L ⧸ w.asIdeal) from h)).2
++  exact (Nat.card_pos_iff.mp (show 0 < Nat.card (𝓞 L ⧸ w.asIdeal) by rwa [← Ideal.absNorm_eq_natCard])).2
+ 
+ set_option backward.isDefEq.respectTransparency.types false in
+ lemma exists_isArithFrobAt : ∃ g : Gal(L/K), IsArithFrobAt (𝓞 K) g w.asIdeal := by
+@@ -78,10 +78,12 @@
+     | zero => simp
+     | succ n ih =>
+       rw [pow_succ', mul_smul, pow_succ q, pow_mul, ← ih]
++      have hqc : q = Nat.card (𝓞 K ⧸ Ideal.under (𝓞 K) w.asIdeal) := Ideal.absNorm_eq_natCard _
++      rw [hqc]
+       exact hg.mk_apply _
+   apply (pow_right_strictMono₀ hq).le_iff_le.mp
+   rw [show q ^ w.relF (algebraMap K L) = Nat.card (𝓞 L ⧸ w.asIdeal) from
+-    (absNorm_relF (v := v) (w := w) rfl).symm]
++    (absNorm_relF (v := v) (w := w) rfl).symm.trans (Ideal.absNorm_eq_natCard _)]
+   apply card_le_of_pow_self (one_lt_pow₀ hq (orderOf_pos g).ne')
+   intro x
+   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
+--- a/OAI/NumberTheory/Transcendence/Arith/SUnitDirichlet.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/SUnitDirichlet.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib
++
+ public import OAI.NumberTheory.Transcendence.Arith.Places
+ public import OAI.NumberTheory.Transcendence.Arith.SUnit
+ import OAI.NumberTheory.Transcendence.Arith.Place.Product
+@@ -301,7 +303,7 @@
+ lemma rank_int_prod (A B : Type*) [AddCommGroup A] [AddCommGroup B]
+     [Module.Finite ℤ A] [Module.Finite ℤ B] :
+     finrank ℤ (A × B) = finrank ℤ A + finrank ℤ B := by
+-  rw [← rank_rationalize, (prodRight ℤ ℚ ℚ A B).finrank_eq,
++  rw [← rank_rationalize (A × B), (_root_.TensorProduct.prodRight ℤ ℚ ℚ A B).finrank_eq,
+     finrank_prod, rank_rationalize, rank_rationalize]
+ 
+ lemma finite_quotient_of_rank {A : Type*} [AddCommGroup A] [Module.Finite ℤ A]
+--- a/OAI/NumberTheory/Transcendence/Arith/Thesis/LocalHaar.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Thesis/LocalHaar.lean
+@@ -58,8 +58,8 @@
+     rw [← vadd_ball_zero 1 x, measure_vadd]
+   simp_rw [show ∀ i, _ from fun i => vol (j (r i))]
+   let := Fintype.ofFinite (𝓞 K ⧸ v.asIdeal)
+-  rw [tsum_fintype, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Nat.card_eq_fintype_card]
+-  rfl
++  rw [tsum_fintype, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Nat.card_eq_fintype_card,
++    Ideal.absNorm_eq_natCard]
+ 
+ variable (v : Place K)
+ 
+--- a/OAI/NumberTheory/Transcendence/MixedTate/Rankin/Domain.lean
++++ b/OAI/NumberTheory/Transcendence/MixedTate/Rankin/Domain.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib
++
+ public import OAI.NumberTheory.Transcendence.MixedTate.Rankin.Petersson
+ public import Mathlib.MeasureTheory.Group.FundamentalDomain
+ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+--- a/OAI/NumberTheory/Transcendence/PadicLogarithms/Log/Exp.lean
++++ b/OAI/NumberTheory/Transcendence/PadicLogarithms/Log/Exp.lean
+@@ -50,14 +50,17 @@
+   · simp
+   rw [norm_factorial p]
+   exact pow_le_pow_of_le_one (expRadius_pos p).le (expRadius_lt_one p).le
+-    (Nat.le_sub_one_of_lt (sub_one_mul_padicValNat_factorial_lt_of_ne_zero p hn))
++    (Nat.le_sub_one_of_lt (by
++      have := sub_one_mul_padicValNat_factorial_lt_of_ne_zero p hn
++      rwa [← Nat.padicValNat_def] at this))
+ 
+ private lemma norm_factorial_pow (k : ℕ) :
+     ‖((p^k).factorial : K)‖ = expRadius p ^ (p^k-1) := by
+   have h : (p.digits (p ^ k)).sum = 1 := by
+     rw [← mul_one (p^k), Nat.digits_base_pow_mul hp.out.one_lt zero_lt_one]
+     simp [Nat.digits_of_lt p 1 one_ne_zero hp.out.one_lt]
+-  rw [norm_factorial p, sub_one_mul_padicValNat_factorial, h]
++  rw [norm_factorial p, Nat.padicValNat_def, sub_one_mul_padicValNat_factorial, h]
++  exact hp.out
+ 
+ public lemma le_radius :
+     ENNReal.ofReal (expRadius p) ≤ (expSeries ℚ_[p] K).radius := by
+--- a/OAI/NumberTheory/Transcendence/PadicLogarithms/Log/Series.lean
++++ b/OAI/NumberTheory/Transcendence/PadicLogarithms/Log/Series.lean
+@@ -1,4 +1,6 @@
+ module
++
++public import Mathlib
+ public import OAI.NumberTheory.Transcendence.PadicLogarithms.Log.Def
+ import Mathlib.Analysis.Normed.Group.Tannery
+ import Mathlib.Analysis.SpecificLimits.Normed
+@@ -33,14 +35,14 @@
+     ‖(n : K)‖ = ((p : ℝ) ^ padicValNat p n)⁻¹ := by
+   rw [← map_natCast (algebraMap ℚ_[p] K), norm_algebraMap',
+     Padic.norm_eq_zpow_neg_valuation (Nat.cast_ne_zero.mpr hn.ne'),
+-    Padic.valuation_natCast, zpow_neg, zpow_natCast]
++    Padic.valuation_natCast, zpow_neg, zpow_natCast, Nat.padicValNat_def]
+ 
+ public lemma inv_norm_natCast_le (n : ℕ) :
+     ‖(n : K)‖⁻¹ ≤ (n : ℝ) := by
+   obtain rfl | hn := Nat.eq_zero_or_pos n
+   · simp
+   rw [norm_natCast p K hn, inv_inv]
+-  exact_mod_cast Nat.le_of_dvd hn (pow_padicValNat_dvd (p := p))
++  exact_mod_cast Nat.le_of_dvd hn (Nat.padicValNat_def (p := p) (n := n) ▸ pow_multiplicity_dvd p n)
+ 
+ public lemma tendsto_pow_p : Tendsto (fun n : ℕ => (p : K)^n) atTop (𝓝 0) :=
+   tendsto_pow_atTop_nhds_zero_of_norm_lt_one (norm_p_lt_one p K)
+--- a/OAI/NumberTheory/Transcendence/PeriodRelations/Frobenius/Density.lean
++++ b/OAI/NumberTheory/Transcendence/PeriodRelations/Frobenius/Density.lean
+@@ -51,31 +51,36 @@
+ lemma ratio_mono {S T : Set α} (h : S ⊆ T) (n) :
+     w.ratio S n ≤ w.ratio T n :=
+   div_le_div_of_nonneg_right (Nat.cast_le.mpr (Set.ncard_le_ncard
+-    (Set.inter_subset_inter_right _ h) ((w.finite n).inter_of_left _))) (by positivity)
++    (fun x hx => ⟨hx.1, h hx.2⟩) ((w.finite n).subset fun x hx => hx.1))) (by positivity)
+ 
+ lemma ratio_union_le (S T : Set α) (n) :
+     w.ratio (S ∪ T) n ≤ w.ratio S n + w.ratio T n := by
+   unfold ratio
+   rw [← add_div, ← Nat.cast_add]
+   refine div_le_div_of_nonneg_right (Nat.cast_le.mpr ?_) (by positivity)
+-  exact (congrArg Set.ncard (Set.inter_union_distrib_left _ S T)).le.trans
+-    (Set.ncard_union_le ..)
++  have e : {x | w.height x ≤ n ∧ x ∈ S ∪ T} =
++      {x | w.height x ≤ n ∧ x ∈ S} ∪ {x | w.height x ≤ n ∧ x ∈ T} := by
++    ext x; simp only [Set.mem_setOf_eq, Set.mem_union]; tauto
++  exact (congrArg Set.ncard e).le.trans (Set.ncard_union_le ..)
+ 
+ lemma ratio_union {S T : Set α} (h : Disjoint S T) (n) :
+     w.ratio (S ∪ T) n = w.ratio S n + w.ratio T n := by
+   unfold ratio
+   rw [← add_div, ← Nat.cast_add]
+   refine congrArg (fun k : ℕ => (k : ℝ) / _) ?_
+-  exact (congrArg Set.ncard (Set.inter_union_distrib_left _ S T)).trans
+-    (Set.ncard_union_eq (h.mono Set.inter_subset_right Set.inter_subset_right)
+-      ((w.finite n).inter_of_left _) ((w.finite n).inter_of_left _))
++  have e : {x | w.height x ≤ n ∧ x ∈ S ∪ T} =
++      {x | w.height x ≤ n ∧ x ∈ S} ∪ {x | w.height x ≤ n ∧ x ∈ T} := by
++    ext x; simp only [Set.mem_setOf_eq, Set.mem_union]; tauto
++  exact (congrArg Set.ncard e).trans
++    (Set.ncard_union_eq (h.mono (fun x hx => hx.2) (fun x hx => hx.2))
++      ((w.finite n).subset fun x hx => hx.1) ((w.finite n).subset fun x hx => hx.1))
+ 
+ lemma hasDensity_finite {S : Set α} (hs : S.Finite) : HasDensity w S 0 := by
+   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
+     (tendsto_const_nhds.div_atTop w.total_atTop (a := S.ncard)) (w.ratio_nonneg S) ?_
+   intro n
+   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (Set.ncard_le_ncard
+-    Set.inter_subset_right hs)) (by positivity)
++    (fun x hx => hx.2) hs)) (by positivity)
+ 
+ lemma hasDensity_univ : HasDensity w Set.univ 1 := by
+   refine tendsto_const_nhds.congr' ?_
+--- a/OAI/NumberTheory/Transcendence/Shared/Wave.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/Wave.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++public import Mathlib
++
+ public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+ public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+ public import Mathlib.Basic.Real.Sign
+--- a/OAI/Probability/Perceptron/Cascade/PoissonWeightedTotal.lean
++++ b/OAI/Probability/Perceptron/Cascade/PoissonWeightedTotal.lean
+@@ -1,6 +1,8 @@
+ import Mathlib
+ import OAI.Probability.Perceptron.Cascade.StablePoissonTotalLogMemLpTwo
+ 
++set_option maxHeartbeats 1600000
++
+ namespace OAI
+ 
+ noncomputable section
+@@ -88,8 +90,10 @@
+     _ = ∫⁻ ξ, ∫⁻ x, ∫⁻ η, H (Measure.dirac x+η+ξ,x) ∂P ∂ν ∂Q := by
+       apply lintegral_congr
+       intro ξ
+-      exact poissonRandomMeasureLaw_mecke_finite ν (hH.comp
+-        (by fun_prop : Measurable (fun p : Measure S × S => (p.1+ξ,p.2))))
++      have hHξ : Measurable (fun p : Measure S × S => H (p.1+ξ,p.2)) :=
++        hH.comp (by fun_prop : Measurable (fun p : Measure S × S => (p.1+ξ,p.2)))
++      exact poissonRandomMeasureLaw_mecke_finite ν
++        (H := fun p : Measure S × S => H (p.1+ξ,p.2)) hHξ
+     _ = ∫⁻ x, ∫⁻ ξ, ∫⁻ η, H (Measure.dirac x+η+ξ,x) ∂P ∂Q ∂ν := by
+       apply lintegral_lintegral_swap
+       exact (hH.comp (by fun_prop : Measurable (fun p : (Measure S × S) × Measure S =>
+--- a/OAI/Probability/Perceptron/Cascade/WeightedTotalBiasedLaw.lean
++++ b/OAI/Probability/Perceptron/Cascade/WeightedTotalBiasedLaw.lean
+@@ -54,7 +54,7 @@
+   simp_rw [hpw,ENNReal.ofReal_mul (Real.rpow_nonneg (Real.exp_pos c).le a)]
+   have he := withDensity_smul' (μ := poissonRandomMeasureLaw ((stableLogIntensity b).prod ν))
+     (ENNReal.ofReal ((Real.exp c)^a)) (fun η => ENNReal.ofReal (poissonWeightedTotal F η^a)) ENNReal.ofReal_ne_top
+-  simp only [Pi.smul_def,smul_eq_mul] at he
++  simp only [Pi.smul_def,Pi.smul_apply,smul_eq_mul] at he
+   rw [he,normalizedMeasure_smul _
+     (ENNReal.ofReal_ne_zero_iff.mpr (Real.rpow_pos_of_pos (Real.exp_pos c) a)) ENNReal.ofReal_ne_top]
+ 
+@@ -106,7 +106,7 @@
+   have he := withDensity_smul' (μ := ν) (ENNReal.ofReal M)⁻¹
+     (fun x => ENNReal.ofReal (Real.exp (b*X x)))
+     (ENNReal.inv_ne_top.mpr (ENNReal.ofReal_ne_zero_iff.mpr hMpos))
+-  simp only [Pi.smul_def,smul_eq_mul] at he
++  simp only [Pi.smul_def,Pi.smul_apply,smul_eq_mul] at he
+   rw [he]
+   unfold exponentialMarkTilt normalizedMeasure
+   rw [withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ,
+--- a/OAI/Probability/Perceptron/Interpolation/FiniteOverlap.lean
++++ b/OAI/Probability/Perceptron/Interpolation/FiniteOverlap.lean
+@@ -308,7 +308,7 @@
+     convert (show μ.real ∅ = 0 from measureReal_empty) using 1
+     apply measureReal_congr
+     filter_upwards [ha] with ω hω
+-    change (a ω = x ∧ v ω = y) = False
++    change (a ω = x ∧ v ω = y) ↔ False
+     simp [hω, hx]
+ 
+ lemma finiteGG_of_ge_two {L : Type*} [Fintype L] [MeasurableSpace L]
+--- a/OAI/Probability/Perceptron/Pressure/TerminalVariational.lean
++++ b/OAI/Probability/Perceptron/Pressure/TerminalVariational.lean
+@@ -80,7 +80,7 @@
+     Indep (eventuallyMeasurableSpace m (ae μ)) n μ := by
+   rw [Indep_iff] at h ⊢
+   rintro A B ⟨A', hA', hAA'⟩ hB
+-  rw [measure_congr (hAA'.inter (Filter.EventuallyEq.refl (ae μ) B)), measure_congr hAA']
++  rw [measure_congr (hAA'.inter Filter.EventuallyEqSet.rfl), measure_congr hAA']
+   exact h A' B hA' hB
+ 
+ lemma nullSigma_le_eventuallyMeasurable (P : Measure BrownianPath)
+--- a/OAI/Probability/Perceptron/Sphere/SphereBridge.lean
++++ b/OAI/Probability/Perceptron/Sphere/SphereBridge.lean
+@@ -564,7 +564,7 @@
+   have Hlog := Real.log_le_log (hA (a*R+c*S)) Hr
+   rw [Real.log_mul (Real.rpow_pos_of_pos (hA R) a).ne' (Real.rpow_pos_of_pos (hA S) c).ne',
+     Real.log_rpow (hA R),Real.log_rpow (hA S)] at Hlog
+-  simp only [smul_eq_mul]
++  simp only [Pi.smul_apply,smul_eq_mul]
+   change Real.log ((A (a*R+c*S)).toReal/B) ≤ a*Real.log ((A R).toReal/B)+c*Real.log ((A S).toReal/B)
+   rw [Real.log_div (hA _).ne' h0.ne',Real.log_div (hA R).ne' h0.ne',Real.log_div (hA S).ne' h0.ne']
+   have hh := congrArg (fun t : ℝ => t * Real.log B) hac
+--- a/OAI/Probability/Perceptron/Sphere/SphereIsometryMap.lean
++++ b/OAI/Probability/Perceptron/Sphere/SphereIsometryMap.lean
+@@ -1,6 +1,8 @@
+ import Mathlib
+ import OAI.Probability.Perceptron.Variational.StableLogIntensity
+ 
++set_option maxHeartbeats 1600000
++
+ namespace OAI
+ 
+ noncomputable section
+--- a/OAI/Probability/Perceptron/Variational/BcfEvalRingHom.lean
++++ b/OAI/Probability/Perceptron/Variational/BcfEvalRingHom.lean
+@@ -333,7 +333,7 @@
+     ext z
+     simp only [Jet3.exp,BoundedContinuousFunction.coe_smul,BoundedContinuousFunction.coe_add,
+       BoundedContinuousFunction.coe_mul,BoundedContinuousFunction.coe_pow,
+-      Pi.add_apply,Pi.mul_apply,Pi.pow_apply,smul_eq_mul]
++      Pi.add_apply,Pi.mul_apply,Pi.pow_apply,Pi.smul_apply,smul_eq_mul]
+     ring
+   have hf1 : (g.exp d).d1 = (d : ℝ) • (expBCF d g.f*g.d1) := rfl
+   change heatTilt s d g.f (heatGenerator d g) x = _
+@@ -423,7 +423,11 @@
+     (gaussianAverage_hasDerivAt s A A' hA x) (gaussianAverage_exp_pos s d f x).ne'
+   change HasDerivAt (fun y => gaussianAverage s (A*h) y / gaussianAverage s A y) _ x
+   apply he.congr_deriv
+-  have hmul : A'*h = (d:ℝ) • (A*(f'*h)) := by ext y; dsimp [A']; ring
++  have hmul : A'*h = (d:ℝ) • (A*(f'*h)) := by
++    ext y
++    simp only [A', BoundedContinuousFunction.coe_mul, BoundedContinuousFunction.coe_smul,
++      Pi.mul_apply, Pi.smul_apply, smul_eq_mul]
++    ring
+   rw [gaussianAverage_add,hmul,gaussianAverage_smul]
+   symm
+   change (gaussianAverage s (A*h') x/gaussianAverage s A x) +
+--- a/OAI/Probability/Perceptron/Variational/BoundedC1.lean
++++ b/OAI/Probability/Perceptron/Variational/BoundedC1.lean
+@@ -108,7 +108,7 @@
+     ext x
+     simp only [heatGenerator,BoundedContinuousFunction.coe_sub,BoundedContinuousFunction.coe_smul,
+       BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_pow,Pi.sub_apply,
+-      Pi.add_apply,Pi.pow_apply,smul_eq_mul]
++      Pi.add_apply,Pi.pow_apply,Pi.smul_apply,smul_eq_mul]
+     ring
+   have hh := congrArg (heatTiltCLM s.toNNReal d u.f) hg
+   rw [map_sub,map_smul] at hh
+@@ -169,7 +169,7 @@
+   ext x
+   simp only [heatGenerator,BoundedContinuousFunction.coe_sub,BoundedContinuousFunction.coe_smul,
+     BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_pow,Pi.sub_apply,
+-    Pi.add_apply,Pi.pow_apply,smul_eq_mul]
++    Pi.add_apply,Pi.pow_apply,Pi.smul_apply,smul_eq_mul]
+   ring
+ 
+ def firstHeatGenerator (g : Jet3) (ps : List HeatIntervalParam) (θ : ℝ) : ℝ→ᵇ ℝ :=
+--- a/OAI/Probability/Perceptron/Variational/CovarianceMatrix.lean
++++ b/OAI/Probability/Perceptron/Variational/CovarianceMatrix.lean
+@@ -1,6 +1,8 @@
+ import Mathlib
+ import OAI.Probability.Perceptron.Model
+ 
++set_option maxHeartbeats 1600000
++
+ namespace OAI
+ 
+ noncomputable section
+@@ -55,8 +57,15 @@
+ lemma gaussianCovariance_integral_continuous {ι : Type*} [Fintype ι] [DecidableEq ι]
+     (f : EuclideanSpace ℝ ι →ᵇ ℝ) :
+     Continuous (fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
+-      ∫ x, f x ∂multivariateGaussian p.1 p.2.val) :=
+-  (ProbabilityMeasure.continuous_integral_boundedContinuousFunction f).comp gaussianCovarianceLaw_continuous
++      ∫ x, f x ∂multivariateGaussian p.1 p.2.val) := by
++  have h := (ProbabilityMeasure.continuous_integral_boundedContinuousFunction f).comp
++    (gaussianCovarianceLaw_continuous (ι := ι))
++  have e : ((fun μ : ProbabilityMeasure (EuclideanSpace ℝ ι) => ∫ x, f x ∂μ) ∘
++      gaussianCovarianceLaw) = (fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
++        ∫ x, f x ∂multivariateGaussian p.1 p.2.val) := by
++    funext p
++    rfl
++  exact e ▸ h
+ 
+ lemma gaussianCovariance_integral_tendsto {ι : Type*} [Fintype ι] [DecidableEq ι]
+     {m : ℕ → EuclideanSpace ℝ ι} {m₀ : EuclideanSpace ℝ ι}
+@@ -65,7 +74,14 @@
+     (f : EuclideanSpace ℝ ι →ᵇ ℝ) :
+     Tendsto (fun n => ∫ x, f x ∂multivariateGaussian (m n) (C n).val) atTop
+       (𝓝 (∫ x, f x ∂multivariateGaussian m₀ C₀.val)) :=
+-  (gaussianCovariance_integral_continuous f).continuousAt.tendsto.comp (hm.prodMk_nhds hC)
++  by
++  have h := (gaussianCovariance_integral_continuous f).continuousAt.tendsto.comp (hm.prodMk_nhds hC)
++  have e : ((fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
++      ∫ x, f x ∂multivariateGaussian p.1 p.2.val) ∘ fun n => (m n, C n)) =
++      fun n => ∫ x, f x ∂multivariateGaussian (m n) (C n).val := by
++    funext n
++    rfl
++  exact e ▸ h
+ 
+ section GaussianRows
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+@@ -156,7 +172,17 @@
+     (f : EuclideanSpace ℝ ι →ᵇ ℝ) : CovarianceMatrix ι →ᵇ ℝ :=
+   BoundedContinuousFunction.mkOfBound
+     ⟨fun C => ∫ z, f z ∂multivariateGaussian 0 C.val,
+-      (gaussianCovariance_integral_continuous f).comp (continuous_const.prodMk continuous_id)⟩
++      (by
++        have h := (gaussianCovariance_integral_continuous f).comp
++          ((continuous_const (y := (0 : EuclideanSpace ℝ ι))).prodMk
++            (continuous_id (X := CovarianceMatrix ι)))
++        have e : ((fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
++            ∫ x, f x ∂multivariateGaussian p.1 p.2.val) ∘
++              fun C : CovarianceMatrix ι => ((0 : EuclideanSpace ℝ ι), C)) =
++            fun C : CovarianceMatrix ι => ∫ z, f z ∂multivariateGaussian 0 C.val := by
++          funext C
++          rfl
++        exact e ▸ h)⟩
+     (2*‖f‖) (by
+       intro C D
+       calc
+--- a/OAI/Probability/Perceptron/Variational/HeatLogBCF.lean
++++ b/OAI/Probability/Perceptron/Variational/HeatLogBCF.lean
+@@ -102,18 +102,17 @@
+   d3 := expBCF d g.f * (d^3 • (g.d1^3) + (3*d^2) • (g.d1*g.d2) + d • g.d3)
+   has1 x := by
+     convert! ((g.has1 x).const_mul d).exp using 1
+-    dsimp [expBCF]
+-    ring
++    simp [expBCF] <;> ring
+   has2 x := by
+     have he := ((g.has1 x).const_mul d).exp
+     have h := (he.mul (g.has2 x)).const_mul d
+     convert! h using 1
+-    dsimp [expBCF]; ring
++    simp [expBCF] <;> ring
+   has3 x := by
+     have he := ((g.has1 x).const_mul d).exp
+     have h := he.mul (((g.has2 x).pow 2).const_mul (d^2) |>.add ((g.has3 x).const_mul d))
+     convert! h using 1
+-    dsimp [expBCF]; ring
++    simp [expBCF] <;> ring
+ 
+ lemma inv_bcf_bound {g : ℝ →ᵇ ℝ} {c : ℝ} (hc : 0 < c) (hg : ∀ x, c ≤ g x) (x : ℝ) :
+     |(g x)⁻¹| ≤ c⁻¹ := by
+@@ -161,7 +160,7 @@
+       have hi := invBCF_hasDerivAt A.f A.d1 c hc hA A.has1 x
+       have hh := ((A.has2 x).mul hi).const_mul (d : ℝ)⁻¹
+       convert! hh using 1
+-      dsimp only [BoundedContinuousFunction.coe_smul, BoundedContinuousFunction.coe_mul,
++      simp only [BoundedContinuousFunction.coe_smul, BoundedContinuousFunction.coe_mul,
+         BoundedContinuousFunction.coe_sub, BoundedContinuousFunction.coe_pow,
+         Pi.smul_apply, smul_eq_mul, Pi.mul_apply, Pi.sub_apply, Pi.pow_apply]
+       ring
+@@ -169,7 +168,7 @@
+       have hi := invBCF_hasDerivAt A.f A.d1 c hc hA A.has1 x
+       have hh := (((A.has3 x).mul hi).sub (((A.has2 x).pow 2).mul (hi.pow 2))).const_mul (d : ℝ)⁻¹
+       convert! hh using 1
+-      dsimp only [BoundedContinuousFunction.coe_smul, BoundedContinuousFunction.coe_mul,
++      simp only [BoundedContinuousFunction.coe_smul, BoundedContinuousFunction.coe_mul,
+         BoundedContinuousFunction.coe_sub, BoundedContinuousFunction.coe_add,
+         BoundedContinuousFunction.coe_pow, Pi.smul_apply, smul_eq_mul, Pi.mul_apply,
+         Pi.sub_apply, Pi.add_apply, Pi.pow_apply]
+--- a/OAI/Probability/Perceptron/Variational/HeatTilt.lean
++++ b/OAI/Probability/Perceptron/Variational/HeatTilt.lean
+@@ -113,7 +113,7 @@
+ lemma gaussianAverage_affine (s : ℝ≥0) (f h : ℝ →ᵇ ℝ) (t x : ℝ) :
+     gaussianAverage s (f+t • h : ℝ →ᵇ ℝ) x = gaussianAverage s f x + t * gaussianAverage s h x := by
+   simp only [gaussianAverage,BoundedContinuousFunction.coe_add,
+-    BoundedContinuousFunction.coe_smul,Pi.add_apply,smul_eq_mul]
++    BoundedContinuousFunction.coe_smul,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+   rw [integral_add (gaussianAverage_integrable s f x)
+     ((gaussianAverage_integrable s h x).const_mul t), integral_const_mul]
+ 
+@@ -136,7 +136,7 @@
+     filter_upwards [] with z
+     simp only [expBCF,BoundedContinuousFunction.mkOfBound_coe,
+       ContinuousMap.coe_mk,BoundedContinuousFunction.coe_add,
+-      BoundedContinuousFunction.coe_smul,Pi.add_apply,smul_eq_mul]
++      BoundedContinuousFunction.coe_smul,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+     rw [← Real.exp_add]
+     congr 1
+     ring
+@@ -147,7 +147,7 @@
+     simp only [Pi.mul_apply,
+       expBCF,BoundedContinuousFunction.mkOfBound_coe,ContinuousMap.coe_mk,
+       BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_smul,
+-      Pi.add_apply,smul_eq_mul]
++      Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+     rw [show d*(f (x+z)+t*h (x+z))=t*(d*h (x+z))+d*f (x+z) by ring,Real.exp_add]
+     ring
+ 
+@@ -229,7 +229,7 @@
+     ext y
+     simp only [BoundedContinuousFunction.coe_pow,BoundedContinuousFunction.coe_sub,
+       BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_smul,
+-      BoundedContinuousFunction.const_apply,Pi.pow_apply,Pi.sub_apply,Pi.add_apply,smul_eq_mul]
++      BoundedContinuousFunction.const_apply,Pi.pow_apply,Pi.sub_apply,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+     ring
+   rw [he,heatTilt_add,heatTilt_add,heatTilt_smul,heatTilt_const] at hp
+   dsimp only [c] at hp
+--- a/OAI/Probability/Perceptron/Variational/MarkedTotalBiasedLaw.lean
++++ b/OAI/Probability/Perceptron/Variational/MarkedTotalBiasedLaw.lean
+@@ -261,7 +261,7 @@
+   unfold markedTotalBiasedLaw normalizedMeasure
+   rw [lintegral_smul_measure,withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ,
+     lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) (markedOrderedDistinctMass_measurable rs hm z)]
+-  simp only [smul_eq_mul,Pi.mul_apply]
++  simp only [Pi.smul_apply,smul_eq_mul,Pi.mul_apply]
+   rw [div_eq_mul_inv,mul_comm]
+   congr 1
+   apply lintegral_congr_ae
+@@ -362,7 +362,7 @@
+         (η.withDensity (fun p => ENNReal.ofReal (Real.exp p.1)))) = _
+     rw [normalizedMeasure,lintegral_smul_measure,htotal,
+       lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) hmeas]
+-    simp only [smul_eq_mul,Pi.mul_apply]
++    simp only [Pi.smul_apply,smul_eq_mul,Pi.mul_apply]
+     rw [← lintegral_const_mul' _ _ (ENNReal.inv_ne_top.mpr (ENNReal.ofReal_ne_zero_iff.mpr hp))]
+     have hpoint : (fun p : ℝ × S => (ENNReal.ofReal (markedStableTotal η))⁻¹ *
+         (ENNReal.ofReal (Real.exp p.1)*(if ∃ i, z i = p.1 then 0 else
+--- a/OAI/Probability/Perceptron/Variational/PiMarkLaw.lean
++++ b/OAI/Probability/Perceptron/Variational/PiMarkLaw.lean
+@@ -1,6 +1,8 @@
+ import Mathlib
+ import OAI.Probability.Perceptron.Variational.ProductMarkLaw
+ 
++set_option maxHeartbeats 800000
++
+ namespace OAI
+ 
+ noncomputable section
+@@ -24,7 +26,9 @@
+       ∑ i, Real.log (∫ s, Real.exp (b*f i s) ∂(ν i : Measure S))/b := by
+   simp_rw [Finset.mul_sum,Real.exp_sum]
+   constructor
+-  · exact Integrable.fintype_prod hI
++  · change Integrable (fun s : ι → S => ∏ i, Real.exp (b*f i (s i)))
++      (Measure.pi (fun i => (ν i : Measure S)))
++    exact Integrable.fintype_prod (f := fun i s => Real.exp (b*f i s)) hI
+   · change Real.log (∫ s, ∏ i, Real.exp (b*f i (s i)) ∂Measure.pi (fun i => (ν i : Measure S)))/b = _
+     rw [integral_fintype_prod_eq_prod (fun i s => Real.exp (b*f i s)),Real.log_prod (fun i _ => (integral_exp_pos (hI i)).ne'),Finset.sum_div]
+ 
+@@ -409,7 +413,7 @@
+   have hright : dist (b+δ) b < η := by simpa [Real.dist_eq,abs_of_nonneg hδ.le] using hdη
+   obtain ⟨hl,hlp⟩ := hboth hleft
+   obtain ⟨hr,hrp⟩ := hboth hright
+-  simp only [Real.norm_eq_abs,smul_eq_mul] at hl hr
++  simp only [Real.norm_eq_abs,Pi.smul_apply,smul_eq_mul] at hl hr
+   have hdl : b-δ-b = -δ := by ring
+   have hdr : b+δ-b = δ := by ring
+   rw [hdl,abs_neg,abs_of_pos hδ] at hl
+--- a/OAI/Probability/Perceptron/Variational/ProductMarkLaw.lean
++++ b/OAI/Probability/Perceptron/Variational/ProductMarkLaw.lean
+@@ -1,6 +1,8 @@
+ import Mathlib
+ import OAI.Probability.Perceptron.Cascade.DecoratedWeightedTotal
+ 
++set_option maxHeartbeats 1600000
++
+ namespace OAI
+ 
+ noncomputable section
+@@ -78,7 +80,12 @@
+         (fun p : (X×Y)×(S×T) => (step₁ (p.1.1,p.2.1),step₂ (p.1.2,p.2.2))) n (fun i => z i.succ)
+           (fun q => H q.1+G q.2) (step₁ (x,p.1),step₂ (y,p.2))) ∂(ν : Measure S).prod (ρ : Measure T))/(z 0) = _
+     simp_rw [ih (fun i => z i.succ) (fun i => hz i.succ) hHtail hGtail]
+-    exact fractional_log_moment_prod_add (ν : Measure S) (ρ : Measure T) (z 0) (hHroot x) (hGroot y)
++    have h := fractional_log_moment_prod_add (ν : Measure S) (ρ : Measure T) (z 0)
++      (f := fun s => finiteCascadeLogRecursion ν step₁ n (fun i => z i.succ) H (step₁ (x,s)))
++      (g := fun t => finiteCascadeLogRecursion ρ step₂ n (fun i => z i.succ) G (step₂ (y,t)))
++      (hHroot x) (hGroot y)
++    rw [h]
++    rfl
+ 
+ lemma real_quadratic_complete_square {b : ℝ} (hb : b ≠ 0) (c d y : ℝ) :
+     Real.exp (-b*y^2+c*y+d) =
+@@ -112,7 +119,7 @@
+   rw [gaussianReal_of_var_ne_zero _ (by norm_num : (1 : ℝ≥0) ≠ 0),
+     integrable_withDensity_iff_integrable_smul' (measurable_gaussianPDF _ _)
+       (ae_of_all _ fun _ => gaussianPDF_lt_top)]
+-  simp only [smul_eq_mul]
++  simp only [Pi.smul_apply,smul_eq_mul]
+   have he : (fun y : ℝ => (gaussianPDF 0 1 y).toReal * Real.exp (a*y^2+c*y+d)) =
+       (fun y : ℝ => (Real.sqrt (2*Real.pi))⁻¹ * Real.exp (-(1/2-a)*y^2+c*y+d)) := by
+     funext y
+@@ -125,7 +132,7 @@
+     (∫ y, Real.exp (a*y^2+c*y+d) ∂gaussianReal 0 1) =
+       Real.exp (d+c^2/(4*(1/2-a))) / Real.sqrt (1-2*a) := by
+   rw [integral_gaussianReal_eq_integral_smul (by norm_num : (1 : ℝ≥0) ≠ 0)]
+-  simp only [smul_eq_mul,standardGaussian_quadratic_density]
++  simp only [Pi.smul_apply,smul_eq_mul,standardGaussian_quadratic_density]
+   rw [integral_const_mul,real_quadratic_integral (by linarith : 0 < 1/2-a)]
+   have hratio : Real.sqrt (Real.pi/(1/2-a)) = Real.sqrt (2*Real.pi)/Real.sqrt (1-2*a) := by
+     rw [←Real.sqrt_div (by positivity)]
+--- a/OAI/Probability/Perceptron/Variational/StableLogIntensity.lean
++++ b/OAI/Probability/Perceptron/Variational/StableLogIntensity.lean
+@@ -349,19 +349,22 @@
+ lemma stablePoisson_total_positive {b : ℝ} (hb : 0 < b) :
+     ∀ᵐ η ∂poissonRandomMeasureLaw (stableLogIntensity b),
+       0 < ∫⁻ x, ENNReal.ofReal (Real.exp x) ∂η :=
+-  poissonRandomMeasureLaw_lintegral_pos_of_infinite _ (stableLogIntensity_univ hb)
+-    Real.measurable_exp Real.exp_pos
++  poissonRandomMeasureLaw_lintegral_pos_of_infinite (stableLogIntensity b) (stableLogIntensity_univ hb)
++    (f := Real.exp) Real.measurable_exp Real.exp_pos
+ 
+ lemma standardGaussian_density_deriv (x : ℝ) :
+     HasDerivAt (gaussianPDFReal 0 1) (-x * gaussianPDFReal 0 1 x) x := by
+   have hd := (((hasDerivAt_id x).pow 2).neg.div_const 2).exp.const_mul
+     (Real.sqrt (2 * Real.pi))⁻¹
+-  convert! hd using 1
+-  · funext y
++  have e : gaussianPDFReal 0 1 =
++      fun y => (Real.sqrt (2 * Real.pi))⁻¹ * Real.exp (-(id y ^ 2) / 2) := by
++    funext y
+     simp [gaussianPDFReal]
+-  · simp only [gaussianPDFReal,NNReal.coe_one,mul_one,sub_zero,Pi.neg_apply,Pi.pow_apply,id_eq,Nat.cast_ofNat]
+-    norm_num
+-    ring
++  rw [e]
++  convert hd using 1
++  simp only [id_eq]
++  norm_num
++  ring
+ 
+ lemma standardGaussian_density_mul_integrable :
+     Integrable (fun x : ℝ => x * gaussianPDFReal 0 1 x) := by
+--- a/OAI/Probability/Perceptron/Variational/StableTotalBiasedLaw.lean
++++ b/OAI/Probability/Perceptron/Variational/StableTotalBiasedLaw.lean
+@@ -95,7 +95,7 @@
+   unfold stableTotalBiasedLaw normalizedMeasure
+   rw [lintegral_smul_measure,withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ,
+     lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) (stableOrderedDistinctMass_measurable rs z)]
+-  simp only [smul_eq_mul,Pi.mul_apply]
++  simp only [Pi.smul_apply,smul_eq_mul,Pi.mul_apply]
+   rw [div_eq_mul_inv,mul_comm]
+   congr 1
+   apply lintegral_congr_ae
+@@ -242,7 +242,7 @@
+         (η.withDensity (fun x => ENNReal.ofReal (Real.exp x)))) = _
+     rw [normalizedMeasure,lintegral_smul_measure,htotal,
+       lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) hm]
+-    simp only [smul_eq_mul,Pi.mul_apply]
++    simp only [Pi.smul_apply,smul_eq_mul,Pi.mul_apply]
+     rw [← lintegral_const_mul' _ _ (ENNReal.inv_ne_top.mpr (ENNReal.ofReal_ne_zero_iff.mpr hp))]
+     have hpoint : (fun x => (ENNReal.ofReal (stablePoissonTotal η))⁻¹ *
+         (ENNReal.ofReal (Real.exp x)*(if ∃ i, z i = x then 0 else
+--- a/FormalConjecturesProofs/Artin/CyclotomicQuadratic.lean
++++ b/FormalConjecturesProofs/Artin/CyclotomicQuadratic.lean
+@@ -218,7 +218,7 @@
+     let u : (ZMod p)ˣ := Units.map (ZMod.castHom hpk (ZMod p)).toMonoidHom a
+     have hσζ : σ ζ = ζ ^ (a : ZMod k).val := by
+       have hspec := hζ.autToPow_spec ℚ σ
+-      simp [e, a]
++      exact hspec.symm
+     have hcast_u : (u : ZMod p) = ((a : ZMod k).val : ZMod p) := by
+       change ZMod.castHom hpk (ZMod p) (a : ZMod k) = ((a : ZMod k).val : ZMod p)
+       rw [← map_natCast (ZMod.castHom hpk (ZMod p)), ZMod.natCast_zmod_val]
+--- a/FormalConjecturesProofs/Artin/DedekindContinuation.lean
++++ b/FormalConjecturesProofs/Artin/DedekindContinuation.lean
+@@ -786,7 +786,7 @@
+       positivity
+     have hcont : ContinuousOn (fun t : ℝ => t ^ ((w.mult : ℝ) * σ - 1) *
+         Real.exp (-(Real.pi * (w.mult : ℝ) * (w x) ^ 2) * t ^ (2 : ℝ))) (Set.Ioi 0) :=
+-      (ContinuousOn.rpow_const continuousOn_id (fun t ht => Or.inl ht.ne')).mul
++      (ContinuousOn.rpow_const continuousOn_id (fun t (ht : t ∈ Set.Ioi (0:ℝ)) => Or.inl (Set.mem_Ioi.mp ht).ne')).mul
+         (Real.continuous_exp.comp_continuousOn
+           (continuousOn_const.mul (ContinuousOn.rpow_const continuousOn_id
+             (fun t ht => Or.inl ht.ne'))))
+@@ -1865,7 +1865,7 @@
+       intro c _
+       refine (ENNReal.measurable_ofReal.comp_aemeasurable ?_)
+       have hc : ContinuousOn (fun t : ℝ => t ^ (σ - 1) * ((heckeF (rep c) t).re - 1)) (Set.Ioi 0) :=
+-        (ContinuousOn.rpow_const continuousOn_id fun t ht => Or.inl ht.ne').mul
++        (ContinuousOn.rpow_const continuousOn_id fun t (ht : t ∈ Set.Ioi (0:ℝ)) => Or.inl (Set.mem_Ioi.mp ht).ne').mul
+           ((Complex.continuous_re.comp_continuousOn
+             (continuousOn_heckeF (rep c))).sub continuousOn_const)
+       exact hc.aemeasurable measurableSet_Ioi
+--- a/FormalConjecturesProofs/Erdos418CototientFC.lean
++++ b/FormalConjecturesProofs/Erdos418CototientFC.lean
+@@ -274,7 +274,7 @@
+     have hqu : q ∣ u := ⟨q * c, by rw [hc]; ring⟩
+     have hqφ : q ∣ φ u := by
+       have : u = q * (q * c) := by rw [hc]; ring
+-      rw [this, Nat.totient_mul_of_prime_of_dvd hq (dvd_mul_right q c)]
++      rw [this, Nat.totient_mul_of_dvd (dvd_mul_right q c)]
+       exact dvd_mul_right _ _
+     have h2M : q ∣ 2 * bsM := h ▸ Nat.dvd_sub (dvd_mul_of_dvd_right hqu 2) hqφ
+     have hqodd : ¬ q ∣ 2 := by
