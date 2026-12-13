@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Model
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Model
+
+@[expose] public section
 
 namespace OAI
 

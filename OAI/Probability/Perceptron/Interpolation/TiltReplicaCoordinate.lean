@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Brownian.GaussianField
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Brownian.GaussianField
+
+@[expose] public section
 
 namespace OAI
 

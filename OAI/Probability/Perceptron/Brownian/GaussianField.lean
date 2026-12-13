@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.StableLaplaceConstant
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.StableLaplaceConstant
+
+@[expose] public section
 
 namespace OAI
 

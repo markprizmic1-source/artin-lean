@@ -1,4 +1,9 @@
-import Mathlib.Probability.Moments.ComplexMGF
+module
+
+public import Mathlib.Probability.Moments.ComplexMGF
+public import Mathlib
+
+@[expose] public section
 
 /-! # Moment determinacy for measures concentrated on a bounded interval -/
 

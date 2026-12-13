@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.SpectralBooks.SpineConditioning
-import OAI.LinearAlgebra.SpectralBooks.PatchIncrement
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Topology.MetricSpace.Pseudo.Constructions
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Algebra.Monoid
+module
+
+public import Mathlib
+public import OAI.LinearAlgebra.SpectralBooks.SpineConditioning
+public import OAI.LinearAlgebra.SpectralBooks.PatchIncrement
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Algebra.Monoid
+
+@[expose] public section
 
 /-! # Continuity of the price of moving sites
 

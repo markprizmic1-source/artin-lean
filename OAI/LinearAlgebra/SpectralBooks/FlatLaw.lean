@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.SpectralBooks.AffinePatch
-import OAI.LinearAlgebra.SpectralBooks.AngularWidth
-import OAI.LinearAlgebra.SpectralBooks.PatchPullback
-import OAI.LinearAlgebra.SpectralBooks.CenteredFlatLaw
-import Mathlib.Data.Finset.Preimage
+module
+
+public import Mathlib
+public import OAI.LinearAlgebra.SpectralBooks.AffinePatch
+public import OAI.LinearAlgebra.SpectralBooks.AngularWidth
+public import OAI.LinearAlgebra.SpectralBooks.PatchPullback
+public import OAI.LinearAlgebra.SpectralBooks.CenteredFlatLaw
+public import Mathlib.Data.Finset.Preimage
+
+@[expose] public section
 
 /-! # The flat diagonal law on an arbitrary convex Euclidean patch -/
 

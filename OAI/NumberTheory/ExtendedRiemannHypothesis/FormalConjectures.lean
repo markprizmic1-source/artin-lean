@@ -15,10 +15,15 @@ limitations under the License.
 
 This file was modified.
 -/
-import Mathlib
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Main
-import OAI.NumberTheory.Transcendence.Arith.Place.QBot
-import OAI.NumberTheory.Transcendence.Arith.Thesis.Mero
+module
+
+public import Mathlib
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Main
+public import OAI.NumberTheory.Transcendence.Arith.RingOfIntegers
+public import OAI.NumberTheory.Transcendence.Arith.Place.QBot
+public import OAI.NumberTheory.Transcendence.Arith.Thesis.Mero
+
+@[expose] public section
 
 /-!
 # The Riemann hypotheses in the formulations of Formal Conjectures

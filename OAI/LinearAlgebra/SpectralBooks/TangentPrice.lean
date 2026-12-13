@@ -1,4 +1,9 @@
-import Mathlib.Analysis.Convex.Deriv
+module
+
+public import Mathlib
+public import Mathlib.Analysis.Convex.Deriv
+
+@[expose] public section
 
 /-! # One-sided tangent prices of convex dilation profiles -/
 

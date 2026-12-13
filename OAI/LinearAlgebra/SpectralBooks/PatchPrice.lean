@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.PlacementConvexity
-import OAI.LinearAlgebra.SpectralBooks.TangentPrice
-import Mathlib.Analysis.Normed.Module.Basic
+module
+
+public import Mathlib
+public import OAI.LinearAlgebra.SpectralBooks.PlacementConvexity
+public import OAI.LinearAlgebra.SpectralBooks.TangentPrice
+public import Mathlib.Analysis.Normed.Module.Basic
+
+@[expose] public section
 
 /-! # Prices on a Euclidean patch and their infinitesimal limits
 

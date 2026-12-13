@@ -1,6 +1,10 @@
-import Mathlib
-import OAI.Probability.Perceptron.Cascade.PoissonWeightedTotal
-import OAI.Probability.Perceptron.Variational.BcfEvalRingHom
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Cascade.PoissonWeightedTotal
+public import OAI.Probability.Perceptron.Variational.BcfEvalRingHom
+
+@[expose] public section
 
 namespace OAI
 

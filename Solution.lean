@@ -1,5 +1,10 @@
-import FormalConjecturesProofs.ArtinPrimitiveRootsERHFC
-import OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures
+module
+
+public import Mathlib
+public import FormalConjecturesProofs.ArtinPrimitiveRootsERHFC
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures
+
+@[expose] public section
 
 /-!
 # Proof of the statements in `Challenge.lean`

@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.Increment
-import Mathlib.Analysis.Convex.Hull
+module
+
+public import Mathlib
+public import OAI.LinearAlgebra.SpectralBooks.Increment
+public import Mathlib.Analysis.Convex.Hull
+
+@[expose] public section
 
 /-! # Bounding the price of an insertion by its price on an inner patch -/
 

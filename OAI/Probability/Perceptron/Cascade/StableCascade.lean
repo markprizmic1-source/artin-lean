@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.BoundedC1
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.BoundedC1
+
+@[expose] public section
 
 namespace OAI
 

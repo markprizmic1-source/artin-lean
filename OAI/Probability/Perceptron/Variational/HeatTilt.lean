@@ -1,6 +1,10 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.StableLaplaceConstant
-import OAI.Probability.Perceptron.Variational.NormSquareBand
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.StableLaplaceConstant
+public import OAI.Probability.Perceptron.Variational.NormSquareBand
+
+@[expose] public section
 
 namespace OAI
 

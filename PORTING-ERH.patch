@@ -1,3 +1,1843 @@
+--- a/OAI/Analysis/AffineBernstein/SphereIsometry.lean
++++ b/OAI/Analysis/AffineBernstein/SphereIsometry.lean
+@@ -1,4 +1,8 @@
+-import Mathlib
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/AffinePatch.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/AffinePatch.lean
+@@ -1,4 +1,9 @@
+-import Mathlib.Analysis.Convex.Intrinsic
++module
++
++public import Mathlib
++public import Mathlib.Analysis.Convex.Intrinsic
++
++@[expose] public section
+ 
+ /-! # Centering a Euclidean patch in its affine span -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/AngularWidth.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/AngularWidth.lean
+@@ -1,6 +1,11 @@
+-import OAI.LinearAlgebra.SpectralBooks.TriangleWidth
+-import OAI.LinearAlgebra.SpectralBooks.WidthSphere
+-import OAI.Probability.Perceptron.Sphere.GaussianPolar
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.TriangleWidth
++public import OAI.LinearAlgebra.SpectralBooks.WidthSphere
++public import OAI.Probability.Perceptron.Sphere.GaussianPolar
++
++@[expose] public section
+ 
+ /-! # Gaussian and spherical forms of mean width -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/CenteredFlatLaw.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/CenteredFlatLaw.lean
+@@ -1,9 +1,14 @@
+-import OAI.LinearAlgebra.SpectralBooks.EuclideanPrice
+-import OAI.LinearAlgebra.SpectralBooks.FlatPatch
+-import OAI.LinearAlgebra.SpectralBooks.MinkowskiDensity
+-import OAI.LinearAlgebra.SpectralBooks.PatchContinuity
+-import OAI.LinearAlgebra.SpectralBooks.PatchHull
+-import OAI.LinearAlgebra.SpectralBooks.TangentProperties
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.EuclideanPrice
++public import OAI.LinearAlgebra.SpectralBooks.FlatPatch
++public import OAI.LinearAlgebra.SpectralBooks.MinkowskiDensity
++public import OAI.LinearAlgebra.SpectralBooks.PatchContinuity
++public import OAI.LinearAlgebra.SpectralBooks.PatchHull
++public import OAI.LinearAlgebra.SpectralBooks.TangentProperties
++
++@[expose] public section
+ 
+ /-! # Diagonal prices in a convex Euclidean patch
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/ConvexPatch.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/ConvexPatch.lean
+@@ -1,5 +1,10 @@
+-import Mathlib.Analysis.Convex.Deriv
+-import Mathlib.Topology.Order.LiminfLimsup
++module
++
++public import Mathlib
++public import Mathlib.Analysis.Convex.Deriv
++public import Mathlib.Topology.Order.LiminfLimsup
++
++@[expose] public section
+ 
+ /-! # Recovering a convex dilation profile from its one-sided slopes -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/EuclideanPrice.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/EuclideanPrice.lean
+@@ -1,5 +1,10 @@
+-import OAI.LinearAlgebra.SpectralBooks.PatchPrice
+-import OAI.LinearAlgebra.SpectralBooks.Increment
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.PatchPrice
++public import OAI.LinearAlgebra.SpectralBooks.Increment
++
++@[expose] public section
+ 
+ /-! # Diagonal price inequalities on an embedded Euclidean patch
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/FlatLaw.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/FlatLaw.lean
+@@ -1,8 +1,13 @@
+-import OAI.LinearAlgebra.SpectralBooks.AffinePatch
+-import OAI.LinearAlgebra.SpectralBooks.AngularWidth
+-import OAI.LinearAlgebra.SpectralBooks.PatchPullback
+-import OAI.LinearAlgebra.SpectralBooks.CenteredFlatLaw
+-import Mathlib.Data.Finset.Preimage
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.AffinePatch
++public import OAI.LinearAlgebra.SpectralBooks.AngularWidth
++public import OAI.LinearAlgebra.SpectralBooks.PatchPullback
++public import OAI.LinearAlgebra.SpectralBooks.CenteredFlatLaw
++public import Mathlib.Data.Finset.Preimage
++
++@[expose] public section
+ 
+ /-! # The flat diagonal law on an arbitrary convex Euclidean patch -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/FlatPatch.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/FlatPatch.lean
+@@ -1,7 +1,12 @@
+-import OAI.LinearAlgebra.SpectralBooks.ConvexPatch
+-import OAI.LinearAlgebra.SpectralBooks.LocalPatch
+-import OAI.LinearAlgebra.SpectralBooks.SpineConditioning
+-import Mathlib.Analysis.Convex.Hull
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.ConvexPatch
++public import OAI.LinearAlgebra.SpectralBooks.LocalPatch
++public import OAI.LinearAlgebra.SpectralBooks.SpineConditioning
++public import Mathlib.Analysis.Convex.Hull
++
++@[expose] public section
+ 
+ /-! # Passing from interior tangent prices to the price of a Euclidean patch
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/GaussianAbsolute.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/GaussianAbsolute.lean
+@@ -1,5 +1,10 @@
+-import Mathlib.MeasureTheory.Integral.Gamma
+-import Mathlib.Probability.Distributions.Gaussian.Real
++module
++
++public import Mathlib
++public import Mathlib.MeasureTheory.Integral.Gamma
++public import Mathlib.Probability.Distributions.Gaussian.Real
++
++@[expose] public section
+ 
+ /-! # Absolute first moment of the standard Gaussian -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/GaussianTies.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/GaussianTies.lean
+@@ -1,4 +1,9 @@
+-import Mathlib.Probability.Distributions.Gaussian.Multivariate
++module
++
++public import Mathlib
++public import Mathlib.Probability.Distributions.Gaussian.Multivariate
++
++@[expose] public section
+ 
+ /-! # Uniqueness of projections of a finite set in a Gaussian direction -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/HemisphereMoments.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/HemisphereMoments.lean
+@@ -1,5 +1,10 @@
+-import OAI.LinearAlgebra.SpectralBooks.IntervalMoments
+-import OAI.LinearAlgebra.SpectralBooks.SphereProjections
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.IntervalMoments
++public import OAI.LinearAlgebra.SpectralBooks.SphereProjections
++
++@[expose] public section
+ 
+ /-! # Recovery of a sphere measure from even moments on hemispheres
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/Increment.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/Increment.lean
+@@ -1,8 +1,13 @@
+-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+-import Mathlib.Data.Finset.Lattice.Lemmas
+-import Mathlib.Basic.Real.Basic
+-import Mathlib.Tactic.Linarith
+-import Mathlib.Tactic.Ring
++module
++
++public import Mathlib
++public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
++public import Mathlib.Data.Finset.Lattice.Lemmas
++public import Mathlib.Basic.Real.Basic
++public import Mathlib.Tactic.Linarith
++public import Mathlib.Tactic.Ring
++
++@[expose] public section
+ 
+ /-!
+ # Intersecting submodularity of diagonal prices
+--- a/OAI/LinearAlgebra/SpectralBooks/IntervalMoments.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/IntervalMoments.lean
+@@ -1,4 +1,9 @@
+-import Mathlib.Probability.Moments.ComplexMGF
++module
++
++public import Mathlib.Probability.Moments.ComplexMGF
++public import Mathlib
++
++@[expose] public section
+ 
+ /-! # Moment determinacy for measures concentrated on a bounded interval -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/LocalPatch.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/LocalPatch.lean
+@@ -1,5 +1,10 @@
+-import OAI.LinearAlgebra.SpectralBooks.PatchIncrement
+-import OAI.LinearAlgebra.SpectralBooks.WidthPartition
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.PatchIncrement
++public import OAI.LinearAlgebra.SpectralBooks.WidthPartition
++
++@[expose] public section
+ 
+ /-!
+ # Local comparison at a site of a convex Euclidean patch
+--- a/OAI/LinearAlgebra/SpectralBooks/MinkowskiDensity.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/MinkowskiDensity.lean
+@@ -1,7 +1,12 @@
+-import OAI.LinearAlgebra.SpectralBooks.TriangleSpan
+-import OAI.LinearAlgebra.SpectralBooks.TriangleWidth
+-import OAI.LinearAlgebra.SpectralBooks.PriceContinuity
+-import OAI.LinearAlgebra.SpectralBooks.TriangleAdditivity
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.TriangleSpan
++public import OAI.LinearAlgebra.SpectralBooks.TriangleWidth
++public import OAI.LinearAlgebra.SpectralBooks.PriceContinuity
++public import OAI.LinearAlgebra.SpectralBooks.TriangleAdditivity
++
++@[expose] public section
+ 
+ /-! # From triangle support density to the homogeneous flat diagonal law
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/MinkowskiSupport.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/MinkowskiSupport.lean
+@@ -1,7 +1,12 @@
+-import OAI.LinearAlgebra.SpectralBooks.Width
+-import Mathlib.Analysis.Normed.Module.Normalize
+-import Mathlib.Topology.ContinuousMap.Compact
+-import Mathlib.Algebra.Group.Pointwise.Finset.Basic
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.Width
++public import Mathlib.Analysis.Normed.Module.Normalize
++public import Mathlib.Topology.ContinuousMap.Compact
++public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
++
++@[expose] public section
+ 
+ /-! # Support functions of Minkowski sums and continuity of Gaussian mean width -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/PatchContinuity.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/PatchContinuity.lean
+@@ -1,9 +1,14 @@
+-import OAI.LinearAlgebra.SpectralBooks.SpineConditioning
+-import OAI.LinearAlgebra.SpectralBooks.PatchIncrement
+-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+-import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+-import Mathlib.Topology.Instances.Real.Lemmas
+-import Mathlib.Topology.Algebra.Monoid
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.SpineConditioning
++public import OAI.LinearAlgebra.SpectralBooks.PatchIncrement
++public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
++public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
++public import Mathlib.Topology.Instances.Real.Lemmas
++public import Mathlib.Topology.Algebra.Monoid
++
++@[expose] public section
+ 
+ /-! # Continuity of the price of moving sites
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/PatchHull.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/PatchHull.lean
+@@ -1,4 +1,9 @@
+-import OAI.LinearAlgebra.SpectralBooks.PatchPrice
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.PatchPrice
++
++@[expose] public section
+ 
+ /-! # Finite convex hulls inside a patch
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/PatchIncrement.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/PatchIncrement.lean
+@@ -1,5 +1,10 @@
+-import OAI.LinearAlgebra.SpectralBooks.Increment
+-import Mathlib.Analysis.Convex.Hull
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.Increment
++public import Mathlib.Analysis.Convex.Hull
++
++@[expose] public section
+ 
+ /-! # Bounding the price of an insertion by its price on an inner patch -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/PatchPrice.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/PatchPrice.lean
+@@ -1,6 +1,11 @@
+-import OAI.LinearAlgebra.SpectralBooks.PlacementConvexity
+-import OAI.LinearAlgebra.SpectralBooks.TangentPrice
+-import Mathlib.Analysis.Normed.Module.Basic
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.PlacementConvexity
++public import OAI.LinearAlgebra.SpectralBooks.TangentPrice
++public import Mathlib.Analysis.Normed.Module.Basic
++
++@[expose] public section
+ 
+ /-! # Prices on a Euclidean patch and their infinitesimal limits
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/PatchPullback.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/PatchPullback.lean
+@@ -1,5 +1,10 @@
+-import OAI.LinearAlgebra.SpectralBooks.EuclideanPrice
+-import Mathlib.Analysis.Normed.Affine.Isometry
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.EuclideanPrice
++public import Mathlib.Analysis.Normed.Affine.Isometry
++
++@[expose] public section
+ 
+ /-! # Restricting finite prices to an affine subspace -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/PlacementConvexity.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/PlacementConvexity.lean
+@@ -1,6 +1,11 @@
+-import Mathlib.Analysis.Convex.Hull
+-import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+-import Mathlib.Tactic
++module
++
++public import Mathlib
++public import Mathlib.Analysis.Convex.Hull
++public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
++public import Mathlib.Tactic
++
++@[expose] public section
+ 
+ /-! # Consequences of convexity of placed diagonal prices
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/PriceContinuity.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/PriceContinuity.lean
+@@ -1,8 +1,13 @@
+-import OAI.LinearAlgebra.SpectralBooks.Width
+-import OAI.LinearAlgebra.SpectralBooks.PlacementConvexity
+-import Mathlib.Analysis.Normed.Affine.Convex
+-import Mathlib.Analysis.LocallyConvex.Separation
+-import Mathlib.Analysis.InnerProductSpace.Dual
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.Width
++public import OAI.LinearAlgebra.SpectralBooks.PlacementConvexity
++public import Mathlib.Analysis.Normed.Affine.Convex
++public import Mathlib.Analysis.LocallyConvex.Separation
++public import Mathlib.Analysis.InnerProductSpace.Dual
++
++@[expose] public section
+ 
+ /-! # Uniform support bounds control polytope prices
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/RieszSplit.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/RieszSplit.lean
+@@ -1,7 +1,12 @@
+-import Mathlib.Analysis.Convex.Cone.Extension
+-import Mathlib.Topology.ContinuousMap.Compact
+-import Mathlib.Topology.ContinuousMap.Ordered
+-import Mathlib.Algebra.Order.Module.PositiveLinearMap
++module
++
++public import Mathlib
++public import Mathlib.Analysis.Convex.Cone.Extension
++public import Mathlib.Topology.ContinuousMap.Compact
++public import Mathlib.Topology.ContinuousMap.Ordered
++public import Mathlib.Algebra.Order.Module.PositiveLinearMap
++
++@[expose] public section
+ 
+ /-! # Decomposition of a real continuous functional into positive functionals -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/SegmentAdditivity.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/SegmentAdditivity.lean
+@@ -1,7 +1,12 @@
+-import OAI.LinearAlgebra.SpectralBooks.Increment
+-import Mathlib.Analysis.Normed.Module.Basic
+-import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+-import Mathlib.Tactic
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.Increment
++public import Mathlib.Analysis.Normed.Module.Basic
++public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
++public import Mathlib.Tactic
++
++@[expose] public section
+ 
+ /-! # Adding a segment to a polytope
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/SphereProjections.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/SphereProjections.lean
+@@ -1,4 +1,9 @@
+-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
++module
++
++public import Mathlib
++public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
++
++@[expose] public section
+ 
+ /-! # Determining a sphere measure from half-line projections -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/SpineConditioning.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/SpineConditioning.lean
+@@ -1,4 +1,9 @@
+-import OAI.LinearAlgebra.SpectralBooks.Increment
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.Increment
++
++@[expose] public section
+ 
+ /-!
+ # Conditioning a finite family of tips on a spine
+--- a/OAI/LinearAlgebra/SpectralBooks/TangentPrice.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/TangentPrice.lean
+@@ -1,4 +1,9 @@
+-import Mathlib.Analysis.Convex.Deriv
++module
++
++public import Mathlib
++public import Mathlib.Analysis.Convex.Deriv
++
++@[expose] public section
+ 
+ /-! # One-sided tangent prices of convex dilation profiles -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/TangentProperties.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/TangentProperties.lean
+@@ -1,7 +1,12 @@
+-import OAI.LinearAlgebra.SpectralBooks.PatchPrice
+-import OAI.LinearAlgebra.SpectralBooks.PlacementConvexity
+-import OAI.LinearAlgebra.SpectralBooks.Increment
+-import OAI.LinearAlgebra.SpectralBooks.TangentPrice
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.PatchPrice
++public import OAI.LinearAlgebra.SpectralBooks.PlacementConvexity
++public import OAI.LinearAlgebra.SpectralBooks.Increment
++public import OAI.LinearAlgebra.SpectralBooks.TangentPrice
++
++@[expose] public section
+ 
+ /-! # Structural properties of tangent diagonal prices
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/TriangleAdditivity.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/TriangleAdditivity.lean
+@@ -1,4 +1,9 @@
+-import OAI.LinearAlgebra.SpectralBooks.SegmentAdditivity
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.SegmentAdditivity
++
++@[expose] public section
+ 
+ /-! # Adding a triangle to a polytope
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/TriangleDensity.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/TriangleDensity.lean
+@@ -1,9 +1,14 @@
+-import Mathlib.Probability.Distributions.Gaussian.Multivariate
+-import Mathlib.RingTheory.Polynomial.Hermite.Gaussian
+-import Mathlib.Probability.Distributions.Gaussian.Fernique
+-import Mathlib.Analysis.Calculus.ParametricIntegral
+-import Mathlib.Analysis.Calculus.Deriv.Abs
+-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
++module
++
++public import Mathlib
++public import Mathlib.Probability.Distributions.Gaussian.Multivariate
++public import Mathlib.RingTheory.Polynomial.Hermite.Gaussian
++public import Mathlib.Probability.Distributions.Gaussian.Fernique
++public import Mathlib.Analysis.Calculus.ParametricIntegral
++public import Mathlib.Analysis.Calculus.Deriv.Abs
++public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
++
++@[expose] public section
+ 
+ /-! # Gaussian smoothing of the absolute projections in the triangle-density argument -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/TriangleMeasure.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/TriangleMeasure.lean
+@@ -1,6 +1,11 @@
+-import OAI.LinearAlgebra.SpectralBooks.TriangleDensity
+-import OAI.LinearAlgebra.SpectralBooks.HemisphereMoments
+-import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.TriangleDensity
++public import OAI.LinearAlgebra.SpectralBooks.HemisphereMoments
++public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
++
++@[expose] public section
+ 
+ /-! # Hemisphere projections determined by triangle supports -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/TriangleSpan.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/TriangleSpan.lean
+@@ -1,9 +1,14 @@
+-import OAI.LinearAlgebra.SpectralBooks.MinkowskiSupport
+-import OAI.LinearAlgebra.SpectralBooks.TriangleMeasure
+-import OAI.LinearAlgebra.SpectralBooks.RieszSplit
+-import Mathlib.Analysis.LocallyConvex.Separation
+-import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+-import Mathlib.Topology.ContinuousMap.Compact
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.MinkowskiSupport
++public import OAI.LinearAlgebra.SpectralBooks.TriangleMeasure
++public import OAI.LinearAlgebra.SpectralBooks.RieszSplit
++public import Mathlib.Analysis.LocallyConvex.Separation
++public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
++public import Mathlib.Topology.ContinuousMap.Compact
++
++@[expose] public section
+ 
+ /-! # Uniform density from separation of finite Borel measures -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/TriangleWidth.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/TriangleWidth.lean
+@@ -1,5 +1,10 @@
+-import OAI.LinearAlgebra.SpectralBooks.Width
+-import OAI.LinearAlgebra.SpectralBooks.GaussianAbsolute
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.Width
++public import OAI.LinearAlgebra.SpectralBooks.GaussianAbsolute
++
++@[expose] public section
+ 
+ /-! # Gaussian mean width of segments and triangles -/
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/Width.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/Width.lean
+@@ -1,9 +1,14 @@
+-import Mathlib.Analysis.Calculus.Deriv.Slope
+-import Mathlib.MeasureTheory.Function.L2Space
+-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+-import Mathlib.Probability.Distributions.Gaussian.Fernique
+-import Mathlib.Probability.Distributions.Gaussian.Multivariate
+-import Mathlib.Tactic.Linarith
++module
++
++public import Mathlib
++public import Mathlib.Analysis.Calculus.Deriv.Slope
++public import Mathlib.MeasureTheory.Function.L2Space
++public import Mathlib.MeasureTheory.Integral.DominatedConvergence
++public import Mathlib.Probability.Distributions.Gaussian.Fernique
++public import Mathlib.Probability.Distributions.Gaussian.Multivariate
++public import Mathlib.Tactic.Linarith
++
++@[expose] public section
+ 
+ /-!
+ # Mean width of a finite Euclidean configuration
+--- a/OAI/LinearAlgebra/SpectralBooks/WidthPartition.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/WidthPartition.lean
+@@ -1,5 +1,10 @@
+-import OAI.LinearAlgebra.SpectralBooks.Width
+-import OAI.LinearAlgebra.SpectralBooks.GaussianTies
++module
++
++public import Mathlib
++public import OAI.LinearAlgebra.SpectralBooks.Width
++public import OAI.LinearAlgebra.SpectralBooks.GaussianTies
++
++@[expose] public section
+ 
+ /-! # Splitting mean width over the maximizing sites
+ 
+--- a/OAI/LinearAlgebra/SpectralBooks/WidthSphere.lean
++++ b/OAI/LinearAlgebra/SpectralBooks/WidthSphere.lean
+@@ -1,4 +1,9 @@
+-import OAI.Analysis.AffineBernstein.SphereIsometry
++module
++
++public import Mathlib
++public import OAI.Analysis.AffineBernstein.SphereIsometry
++
++@[expose] public section
+ 
+ /-! # Surface measure in the flat diagonal law
+ 
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/UnboundedGain.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/UnboundedGain.lean
+@@ -1,10 +1,15 @@
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.DigitCircuit
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.Gain
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.UnboundedGain
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Read.FreeCost
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Digit
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Pulse
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Fan.Theorem
++module
++
++public import Mathlib
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.DigitCircuit
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.Gain
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.UnboundedGain
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Read.FreeCost
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Digit
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Pulse
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Fan.Theorem
++
++@[expose] public section
+ 
+ /-!
+ # Geometric side of the finite comparison
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean
+@@ -15,10 +15,15 @@
+ 
+ This file was modified.
+ -/
+-import Mathlib
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Main
+-import OAI.NumberTheory.Transcendence.Arith.Place.QBot
+-import OAI.NumberTheory.Transcendence.Arith.Thesis.Mero
++module
++
++public import Mathlib
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Main
++public import OAI.NumberTheory.Transcendence.Arith.RingOfIntegers
++public import OAI.NumberTheory.Transcendence.Arith.Place.QBot
++public import OAI.NumberTheory.Transcendence.Arith.Thesis.Mero
++
++@[expose] public section
+ 
+ /-!
+ # The Riemann hypotheses in the formulations of Formal Conjectures
+@@ -75,6 +80,7 @@
+   have he := AlgHom.IsArithFrobAt.apply_of_pow_eq_one hg
+     hz.toInteger_isPrimitiveRoot.pow_eq_one hn
+   rw [← hw.over] at he
++  rw [← Ideal.absNorm_eq_natCard] at he
+   change g • hz.toInteger = hz.toInteger ^ v.asIdeal.absNorm at he
+   rw [v.absNorm_of_rank_one (Module.finrank_self ℚ)] at he
+   have hpow : g (zeta q ℚ F) = zeta q ℚ F ^ v.resPrime.val := by
+@@ -234,7 +240,7 @@
+   let f := RingOfIntegers.mapRingEquiv e
+   let r := f.symm.idealComapOrderIso.toEquiv
+   have he (I) : I.absNorm = (r I).absNorm := by
+-    rw [Ideal.absNorm_apply, Ideal.absNorm_apply]
++    rw [Ideal.absNorm_eq_natCard, Ideal.absNorm_eq_natCard]
+     exact Nat.card_congr (Ideal.quotientEquiv I (r I) f (Ideal.map_comap_of_equiv f).symm).toEquiv
+   exact congrArg LSeries (funext fun n => congrArg Nat.cast
+     (Nat.card_congr (r.subtypeEquiv (fun I => by rw [he]))))
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean
+@@ -1,10 +1,15 @@
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Rational
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.CriticalLine
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Digit.Exists
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Theorem
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.UnboundedGain
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.CriticalStrip
++module
++
++public import Mathlib
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Rational
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.CriticalLine
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Digit.Exists
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Theorem
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.UnboundedGain
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.CriticalStrip
++
++@[expose] public section
+ 
+ namespace OAI.NumberTheory.ExtendedRiemannHypothesis
+ 
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Reflection/Mirror/CapacityCone.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Reflection/Mirror/CapacityCone.lean
+@@ -1,6 +1,11 @@
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Pages
+-import OAI.NumberTheory.Transcendence.Tensor.Flat.Defs
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.MeanWidth
++module
++
++public import Mathlib
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Pages
++public import OAI.NumberTheory.Transcendence.Tensor.Flat.Defs
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.MeanWidth
++
++@[expose] public section
+ 
+ noncomputable section
+ 
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Reflection/Mirror/CapacityExchange.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Reflection/Mirror/CapacityExchange.lean
+@@ -1,7 +1,12 @@
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.WidthLaw
+-import OAI.NumberTheory.Transcendence.Schanuel.CAT.Basic
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityCone
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityVertical
++module
++
++public import Mathlib
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.WidthLaw
++public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Basic
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityCone
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityVertical
++
++@[expose] public section
+ 
+ /-!
+ # Exchange forces separation
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Reflection/Mirror/CapacityMain.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Reflection/Mirror/CapacityMain.lean
+@@ -1,9 +1,14 @@
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacitySpec
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.FitAddPoint
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.WidthLaw
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityExchange
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityContraction
++module
++
++public import Mathlib
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacitySpec
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.FitAddPoint
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.WidthLaw
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityExchange
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityContraction
++
++@[expose] public section
+ 
+ noncomputable section
+ 
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Reflection/Mirror/Main.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Reflection/Mirror/Main.lean
+@@ -1,11 +1,16 @@
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Spec
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Bound
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.TwistMain
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityMain
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.FitUnfoldProof
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.FitAddProof
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.MeanWidth
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.Existence
++module
++
++public import Mathlib
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Spec
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Bound
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.TwistMain
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityMain
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.FitUnfoldProof
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.FitAddProof
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.MeanWidth
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.Existence
++
++@[expose] public section
+ 
+ /-!
+ # The mirror bound
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Reflection/Mirror/MeanWidth.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Reflection/Mirror/MeanWidth.lean
+@@ -1,10 +1,15 @@
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.WidthLaw
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Patch
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.CopyLaw
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Placement
++module
++
++public import Mathlib
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.WidthLaw
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Patch
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.CopyLaw
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Placement
+ -- For widths of finite sets and their submodularity (`Rates.wid`):
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.FlatLaw
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.FlatLaw
++
++@[expose] public section
+ 
+ /-!
+ # Widths: discharging `WidthLaw` via TensorRate
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Resonance/Pulse.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Resonance/Pulse.lean
+@@ -1,16 +1,21 @@
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Contract
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Integration.Digits
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Construct.Pulse
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Propagate.Low
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Propagate.Probe
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Tangent.Transfer
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Secant.Proof
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Seed.Localize
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Fan.Theorem
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Main
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Probes.Main
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Read.CostBounds
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.Theorem
++module
++
++public import Mathlib
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Contract
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Integration.Digits
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Construct.Pulse
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Propagate.Low
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Propagate.Probe
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Tangent.Transfer
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Secant.Proof
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Seed.Localize
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Fan.Theorem
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Main
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Probes.Main
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Read.CostBounds
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.Theorem
++
++@[expose] public section
+ 
+ /-!
+ # Pulse theorem
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/SpectralPrice/Existence.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/SpectralPrice/Existence.lean
+@@ -1,10 +1,15 @@
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.Laws
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Convexity
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Copy.Cost
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Entropy
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.FlatLaw
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Triangle
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.StrictComparison
++module
++
++public import Mathlib
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.Laws
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Convexity
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Copy.Cost
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Entropy
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.FlatLaw
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Triangle
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.StrictComparison
++
++@[expose] public section
+ 
+ /-!
+ # Unconditional spectral-space inputs
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/TensorRate/FlatLaw.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/TensorRate/FlatLaw.lean
+@@ -1,11 +1,16 @@
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.CopyLaw
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Space
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Patch
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Spectrum
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.CopyCost
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.MeanWidth
+-import OAI.LinearAlgebra.SpectralBooks.FlatLaw
++module
++
++public import Mathlib
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.CopyLaw
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Space
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Patch
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Spectrum
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.CopyCost
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.MeanWidth
++public import OAI.LinearAlgebra.SpectralBooks.FlatLaw
++
++@[expose] public section
+ 
+ /-!
+ # Flat diagonal theorem
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/TensorRate/MeanWidth.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/TensorRate/MeanWidth.lean
+@@ -1,6 +1,11 @@
+-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Width
+-import OAI.LinearAlgebra.SpectralBooks.TriangleWidth
+-import OAI.LinearAlgebra.SpectralBooks.MinkowskiSupport
++module
++
++public import Mathlib
++public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Width
++public import OAI.LinearAlgebra.SpectralBooks.TriangleWidth
++public import OAI.LinearAlgebra.SpectralBooks.MinkowskiSupport
++
++@[expose] public section
+ 
+ /-!
+ # Mean width on arbitrary finite sets
+--- a/OAI/Probability/Perceptron/Brownian/GaussianField.lean
++++ b/OAI/Probability/Perceptron/Brownian/GaussianField.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.StableLaplaceConstant
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.StableLaplaceConstant
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Cascade/DecoratedWeightedTotal.lean
++++ b/OAI/Probability/Perceptron/Cascade/DecoratedWeightedTotal.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.FocusedShapeProbability
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.FocusedShapeProbability
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Cascade/PoissonLaplace.lean
++++ b/OAI/Probability/Perceptron/Cascade/PoissonLaplace.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Interpolation.FiniteOverlap
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Interpolation.FiniteOverlap
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Cascade/PoissonWeightedTotal.lean
++++ b/OAI/Probability/Perceptron/Cascade/PoissonWeightedTotal.lean
+@@ -1,5 +1,11 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Cascade.StablePoissonTotalLogMemLpTwo
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Cascade.StablePoissonTotalLogMemLpTwo
++
++@[expose] public section
++
++set_option maxHeartbeats 1600000
+ 
+ namespace OAI
+ 
+@@ -88,8 +94,10 @@
+     _ = ∫⁻ ξ, ∫⁻ x, ∫⁻ η, H (Measure.dirac x+η+ξ,x) ∂P ∂ν ∂Q := by
+       apply lintegral_congr
+       intro ξ
+-      exact poissonRandomMeasureLaw_mecke_finite ν (hH.comp
+-        (by fun_prop : Measurable (fun p : Measure S × S => (p.1+ξ,p.2))))
++      have hHξ : Measurable (fun p : Measure S × S => H (p.1+ξ,p.2)) :=
++        hH.comp (by fun_prop : Measurable (fun p : Measure S × S => (p.1+ξ,p.2)))
++      exact poissonRandomMeasureLaw_mecke_finite ν
++        (H := fun p : Measure S × S => H (p.1+ξ,p.2)) hHξ
+     _ = ∫⁻ x, ∫⁻ ξ, ∫⁻ η, H (Measure.dirac x+η+ξ,x) ∂P ∂Q ∂ν := by
+       apply lintegral_lintegral_swap
+       exact (hH.comp (by fun_prop : Measurable (fun p : (Measure S × S) × Measure S =>
+--- a/OAI/Probability/Perceptron/Cascade/StableCascade.lean
++++ b/OAI/Probability/Perceptron/Cascade/StableCascade.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.BoundedC1
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.BoundedC1
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Cascade/StablePoissonTotalLogMemLpTwo.lean
++++ b/OAI/Probability/Perceptron/Cascade/StablePoissonTotalLogMemLpTwo.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Interpolation.TiltReplicaCoordinate
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Interpolation.TiltReplicaCoordinate
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Cascade/WeightedTotalBiasedLaw.lean
++++ b/OAI/Probability/Perceptron/Cascade/WeightedTotalBiasedLaw.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.MarkedTotalBiasedLaw
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.MarkedTotalBiasedLaw
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+@@ -54,7 +58,7 @@
+   simp_rw [hpw,ENNReal.ofReal_mul (Real.rpow_nonneg (Real.exp_pos c).le a)]
+   have he := withDensity_smul' (μ := poissonRandomMeasureLaw ((stableLogIntensity b).prod ν))
+     (ENNReal.ofReal ((Real.exp c)^a)) (fun η => ENNReal.ofReal (poissonWeightedTotal F η^a)) ENNReal.ofReal_ne_top
+-  simp only [Pi.smul_def,smul_eq_mul] at he
++  simp only [Pi.smul_def,Pi.smul_apply,smul_eq_mul] at he
+   rw [he,normalizedMeasure_smul _
+     (ENNReal.ofReal_ne_zero_iff.mpr (Real.rpow_pos_of_pos (Real.exp_pos c) a)) ENNReal.ofReal_ne_top]
+ 
+@@ -106,7 +110,7 @@
+   have he := withDensity_smul' (μ := ν) (ENNReal.ofReal M)⁻¹
+     (fun x => ENNReal.ofReal (Real.exp (b*X x)))
+     (ENNReal.inv_ne_top.mpr (ENNReal.ofReal_ne_zero_iff.mpr hMpos))
+-  simp only [Pi.smul_def,smul_eq_mul] at he
++  simp only [Pi.smul_def,Pi.smul_apply,smul_eq_mul] at he
+   rw [he]
+   unfold exponentialMarkTilt normalizedMeasure
+   rw [withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ,
+--- a/OAI/Probability/Perceptron/Control/ControlDrift.lean
++++ b/OAI/Probability/Perceptron/Control/ControlDrift.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.Trial
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.Trial
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Interpolation/FiniteOverlap.lean
++++ b/OAI/Probability/Perceptron/Interpolation/FiniteOverlap.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Model
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Model
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+@@ -308,7 +312,7 @@
+     convert (show μ.real ∅ = 0 from measureReal_empty) using 1
+     apply measureReal_congr
+     filter_upwards [ha] with ω hω
+-    change (a ω = x ∧ v ω = y) = False
++    change (a ω = x ∧ v ω = y) ↔ False
+     simp [hω, hx]
+ 
+ lemma finiteGG_of_ge_two {L : Type*} [Fintype L] [MeasurableSpace L]
+--- a/OAI/Probability/Perceptron/Interpolation/TiltReplicaCoordinate.lean
++++ b/OAI/Probability/Perceptron/Interpolation/TiltReplicaCoordinate.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Brownian.GaussianField
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Brownian.GaussianField
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Model.lean
++++ b/OAI/Probability/Perceptron/Model.lean
+@@ -1,4 +1,8 @@
+-import Mathlib
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Pressure/FiniteTerminal.lean
++++ b/OAI/Probability/Perceptron/Pressure/FiniteTerminal.lean
+@@ -1,6 +1,10 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.HeatLogBCF
+-import OAI.Probability.Perceptron.Variational.CovarianceMatrix
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.HeatLogBCF
++public import OAI.Probability.Perceptron.Variational.CovarianceMatrix
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Pressure/TerminalVariational.lean
++++ b/OAI/Probability/Perceptron/Pressure/TerminalVariational.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Control.ControlDrift
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Control.ControlDrift
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+@@ -80,7 +84,7 @@
+     Indep (eventuallyMeasurableSpace m (ae μ)) n μ := by
+   rw [Indep_iff] at h ⊢
+   rintro A B ⟨A', hA', hAA'⟩ hB
+-  rw [measure_congr (hAA'.inter (Filter.EventuallyEq.refl (ae μ) B)), measure_congr hAA']
++  rw [measure_congr (hAA'.inter Filter.EventuallyEqSet.rfl), measure_congr hAA']
+   exact h A' B hA' hB
+ 
+ lemma nullSigma_le_eventuallyMeasurable (P : Measure BrownianPath)
+--- a/OAI/Probability/Perceptron/Sphere/GaussianPolar.lean
++++ b/OAI/Probability/Perceptron/Sphere/GaussianPolar.lean
+@@ -1,6 +1,10 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Sphere.SphereBridge
+-import OAI.Probability.Perceptron.Sphere.SphereHeat
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Sphere.SphereBridge
++public import OAI.Probability.Perceptron.Sphere.SphereHeat
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Sphere/SphereBridge.lean
++++ b/OAI/Probability/Perceptron/Sphere/SphereBridge.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.IntegrableProdConditionalSquare
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.IntegrableProdConditionalSquare
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+@@ -564,7 +568,7 @@
+   have Hlog := Real.log_le_log (hA (a*R+c*S)) Hr
+   rw [Real.log_mul (Real.rpow_pos_of_pos (hA R) a).ne' (Real.rpow_pos_of_pos (hA S) c).ne',
+     Real.log_rpow (hA R),Real.log_rpow (hA S)] at Hlog
+-  simp only [smul_eq_mul]
++  simp only [Pi.smul_apply,smul_eq_mul]
+   change Real.log ((A (a*R+c*S)).toReal/B) ≤ a*Real.log ((A R).toReal/B)+c*Real.log ((A S).toReal/B)
+   rw [Real.log_div (hA _).ne' h0.ne',Real.log_div (hA R).ne' h0.ne',Real.log_div (hA S).ne' h0.ne']
+   have hh := congrArg (fun t : ℝ => t * Real.log B) hac
+--- a/OAI/Probability/Perceptron/Sphere/SphereHeat.lean
++++ b/OAI/Probability/Perceptron/Sphere/SphereHeat.lean
+@@ -1,6 +1,10 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.NormSquareBand
+-import OAI.Probability.Perceptron.Variational.EntropicHeat
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.NormSquareBand
++public import OAI.Probability.Perceptron.Variational.EntropicHeat
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Sphere/SphereIsometryMap.lean
++++ b/OAI/Probability/Perceptron/Sphere/SphereIsometryMap.lean
+@@ -1,5 +1,11 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.StableLogIntensity
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.StableLogIntensity
++
++@[expose] public section
++
++set_option maxHeartbeats 1600000
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Variational/BcfEvalRingHom.lean
++++ b/OAI/Probability/Perceptron/Variational/BcfEvalRingHom.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.HeatTilt
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.HeatTilt
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+@@ -333,7 +337,7 @@
+     ext z
+     simp only [Jet3.exp,BoundedContinuousFunction.coe_smul,BoundedContinuousFunction.coe_add,
+       BoundedContinuousFunction.coe_mul,BoundedContinuousFunction.coe_pow,
+-      Pi.add_apply,Pi.mul_apply,Pi.pow_apply,smul_eq_mul]
++      Pi.add_apply,Pi.mul_apply,Pi.pow_apply,Pi.smul_apply,smul_eq_mul]
+     ring
+   have hf1 : (g.exp d).d1 = (d : ℝ) • (expBCF d g.f*g.d1) := rfl
+   change heatTilt s d g.f (heatGenerator d g) x = _
+@@ -423,7 +427,11 @@
+     (gaussianAverage_hasDerivAt s A A' hA x) (gaussianAverage_exp_pos s d f x).ne'
+   change HasDerivAt (fun y => gaussianAverage s (A*h) y / gaussianAverage s A y) _ x
+   apply he.congr_deriv
+-  have hmul : A'*h = (d:ℝ) • (A*(f'*h)) := by ext y; dsimp [A']; ring
++  have hmul : A'*h = (d:ℝ) • (A*(f'*h)) := by
++    ext y
++    simp only [A', BoundedContinuousFunction.coe_mul, BoundedContinuousFunction.coe_smul,
++      Pi.mul_apply, Pi.smul_apply, smul_eq_mul]
++    ring
+   rw [gaussianAverage_add,hmul,gaussianAverage_smul]
+   symm
+   change (gaussianAverage s (A*h') x/gaussianAverage s A x) +
+--- a/OAI/Probability/Perceptron/Variational/BoundedC1.lean
++++ b/OAI/Probability/Perceptron/Variational/BoundedC1.lean
+@@ -1,6 +1,10 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Cascade.PoissonWeightedTotal
+-import OAI.Probability.Perceptron.Variational.BcfEvalRingHom
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Cascade.PoissonWeightedTotal
++public import OAI.Probability.Perceptron.Variational.BcfEvalRingHom
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+@@ -108,7 +112,7 @@
+     ext x
+     simp only [heatGenerator,BoundedContinuousFunction.coe_sub,BoundedContinuousFunction.coe_smul,
+       BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_pow,Pi.sub_apply,
+-      Pi.add_apply,Pi.pow_apply,smul_eq_mul]
++      Pi.add_apply,Pi.pow_apply,Pi.smul_apply,smul_eq_mul]
+     ring
+   have hh := congrArg (heatTiltCLM s.toNNReal d u.f) hg
+   rw [map_sub,map_smul] at hh
+@@ -169,7 +173,7 @@
+   ext x
+   simp only [heatGenerator,BoundedContinuousFunction.coe_sub,BoundedContinuousFunction.coe_smul,
+     BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_pow,Pi.sub_apply,
+-    Pi.add_apply,Pi.pow_apply,smul_eq_mul]
++    Pi.add_apply,Pi.pow_apply,Pi.smul_apply,smul_eq_mul]
+   ring
+ 
+ def firstHeatGenerator (g : Jet3) (ps : List HeatIntervalParam) (θ : ℝ) : ℝ→ᵇ ℝ :=
+--- a/OAI/Probability/Perceptron/Variational/CovarianceMatrix.lean
++++ b/OAI/Probability/Perceptron/Variational/CovarianceMatrix.lean
+@@ -1,5 +1,11 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Model
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Model
++
++@[expose] public section
++
++set_option maxHeartbeats 1600000
+ 
+ namespace OAI
+ 
+@@ -55,8 +61,15 @@
+ lemma gaussianCovariance_integral_continuous {ι : Type*} [Fintype ι] [DecidableEq ι]
+     (f : EuclideanSpace ℝ ι →ᵇ ℝ) :
+     Continuous (fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
+-      ∫ x, f x ∂multivariateGaussian p.1 p.2.val) :=
+-  (ProbabilityMeasure.continuous_integral_boundedContinuousFunction f).comp gaussianCovarianceLaw_continuous
++      ∫ x, f x ∂multivariateGaussian p.1 p.2.val) := by
++  have h := (ProbabilityMeasure.continuous_integral_boundedContinuousFunction f).comp
++    (gaussianCovarianceLaw_continuous (ι := ι))
++  have e : ((fun μ : ProbabilityMeasure (EuclideanSpace ℝ ι) => ∫ x, f x ∂μ) ∘
++      gaussianCovarianceLaw) = (fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
++        ∫ x, f x ∂multivariateGaussian p.1 p.2.val) := by
++    funext p
++    rfl
++  exact e ▸ h
+ 
+ lemma gaussianCovariance_integral_tendsto {ι : Type*} [Fintype ι] [DecidableEq ι]
+     {m : ℕ → EuclideanSpace ℝ ι} {m₀ : EuclideanSpace ℝ ι}
+@@ -65,7 +78,14 @@
+     (f : EuclideanSpace ℝ ι →ᵇ ℝ) :
+     Tendsto (fun n => ∫ x, f x ∂multivariateGaussian (m n) (C n).val) atTop
+       (𝓝 (∫ x, f x ∂multivariateGaussian m₀ C₀.val)) :=
+-  (gaussianCovariance_integral_continuous f).continuousAt.tendsto.comp (hm.prodMk_nhds hC)
++  by
++  have h := (gaussianCovariance_integral_continuous f).continuousAt.tendsto.comp (hm.prodMk_nhds hC)
++  have e : ((fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
++      ∫ x, f x ∂multivariateGaussian p.1 p.2.val) ∘ fun n => (m n, C n)) =
++      fun n => ∫ x, f x ∂multivariateGaussian (m n) (C n).val := by
++    funext n
++    rfl
++  exact e ▸ h
+ 
+ section GaussianRows
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+@@ -156,7 +176,17 @@
+     (f : EuclideanSpace ℝ ι →ᵇ ℝ) : CovarianceMatrix ι →ᵇ ℝ :=
+   BoundedContinuousFunction.mkOfBound
+     ⟨fun C => ∫ z, f z ∂multivariateGaussian 0 C.val,
+-      (gaussianCovariance_integral_continuous f).comp (continuous_const.prodMk continuous_id)⟩
++      (by
++        have h := (gaussianCovariance_integral_continuous f).comp
++          ((continuous_const (y := (0 : EuclideanSpace ℝ ι))).prodMk
++            (continuous_id (X := CovarianceMatrix ι)))
++        have e : ((fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
++            ∫ x, f x ∂multivariateGaussian p.1 p.2.val) ∘
++              fun C : CovarianceMatrix ι => ((0 : EuclideanSpace ℝ ι), C)) =
++            fun C : CovarianceMatrix ι => ∫ z, f z ∂multivariateGaussian 0 C.val := by
++          funext C
++          rfl
++        exact e ▸ h)⟩
+     (2*‖f‖) (by
+       intro C D
+       calc
+--- a/OAI/Probability/Perceptron/Variational/EntropicHeat.lean
++++ b/OAI/Probability/Perceptron/Variational/EntropicHeat.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.EntropicParameter
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.EntropicParameter
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Variational/EntropicParameter.lean
++++ b/OAI/Probability/Perceptron/Variational/EntropicParameter.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Model
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Model
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Variational/FocusedShapeProbability.lean
++++ b/OAI/Probability/Perceptron/Variational/FocusedShapeProbability.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Cascade.WeightedTotalBiasedLaw
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Cascade.WeightedTotalBiasedLaw
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Variational/GaussianAverage.lean
++++ b/OAI/Probability/Perceptron/Variational/GaussianAverage.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Pressure.TerminalVariational
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Pressure.TerminalVariational
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Variational/HeatLogBCF.lean
++++ b/OAI/Probability/Perceptron/Variational/HeatLogBCF.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.GaussianAverage
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.GaussianAverage
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+@@ -102,18 +106,17 @@
+   d3 := expBCF d g.f * (d^3 • (g.d1^3) + (3*d^2) • (g.d1*g.d2) + d • g.d3)
+   has1 x := by
+     convert! ((g.has1 x).const_mul d).exp using 1
+-    dsimp [expBCF]
+-    ring
++    simp [expBCF] <;> ring
+   has2 x := by
+     have he := ((g.has1 x).const_mul d).exp
+     have h := (he.mul (g.has2 x)).const_mul d
+     convert! h using 1
+-    dsimp [expBCF]; ring
++    simp [expBCF] <;> ring
+   has3 x := by
+     have he := ((g.has1 x).const_mul d).exp
+     have h := he.mul (((g.has2 x).pow 2).const_mul (d^2) |>.add ((g.has3 x).const_mul d))
+     convert! h using 1
+-    dsimp [expBCF]; ring
++    simp [expBCF] <;> ring
+ 
+ lemma inv_bcf_bound {g : ℝ →ᵇ ℝ} {c : ℝ} (hc : 0 < c) (hg : ∀ x, c ≤ g x) (x : ℝ) :
+     |(g x)⁻¹| ≤ c⁻¹ := by
+@@ -161,7 +164,7 @@
+       have hi := invBCF_hasDerivAt A.f A.d1 c hc hA A.has1 x
+       have hh := ((A.has2 x).mul hi).const_mul (d : ℝ)⁻¹
+       convert! hh using 1
+-      dsimp only [BoundedContinuousFunction.coe_smul, BoundedContinuousFunction.coe_mul,
++      simp only [BoundedContinuousFunction.coe_smul, BoundedContinuousFunction.coe_mul,
+         BoundedContinuousFunction.coe_sub, BoundedContinuousFunction.coe_pow,
+         Pi.smul_apply, smul_eq_mul, Pi.mul_apply, Pi.sub_apply, Pi.pow_apply]
+       ring
+@@ -169,7 +172,7 @@
+       have hi := invBCF_hasDerivAt A.f A.d1 c hc hA A.has1 x
+       have hh := (((A.has3 x).mul hi).sub (((A.has2 x).pow 2).mul (hi.pow 2))).const_mul (d : ℝ)⁻¹
+       convert! hh using 1
+-      dsimp only [BoundedContinuousFunction.coe_smul, BoundedContinuousFunction.coe_mul,
++      simp only [BoundedContinuousFunction.coe_smul, BoundedContinuousFunction.coe_mul,
+         BoundedContinuousFunction.coe_sub, BoundedContinuousFunction.coe_add,
+         BoundedContinuousFunction.coe_pow, Pi.smul_apply, smul_eq_mul, Pi.mul_apply,
+         Pi.sub_apply, Pi.add_apply, Pi.pow_apply]
+--- a/OAI/Probability/Perceptron/Variational/HeatTilt.lean
++++ b/OAI/Probability/Perceptron/Variational/HeatTilt.lean
+@@ -1,6 +1,10 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.StableLaplaceConstant
+-import OAI.Probability.Perceptron.Variational.NormSquareBand
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.StableLaplaceConstant
++public import OAI.Probability.Perceptron.Variational.NormSquareBand
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+@@ -113,7 +117,7 @@
+ lemma gaussianAverage_affine (s : ℝ≥0) (f h : ℝ →ᵇ ℝ) (t x : ℝ) :
+     gaussianAverage s (f+t • h : ℝ →ᵇ ℝ) x = gaussianAverage s f x + t * gaussianAverage s h x := by
+   simp only [gaussianAverage,BoundedContinuousFunction.coe_add,
+-    BoundedContinuousFunction.coe_smul,Pi.add_apply,smul_eq_mul]
++    BoundedContinuousFunction.coe_smul,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+   rw [integral_add (gaussianAverage_integrable s f x)
+     ((gaussianAverage_integrable s h x).const_mul t), integral_const_mul]
+ 
+@@ -136,7 +140,7 @@
+     filter_upwards [] with z
+     simp only [expBCF,BoundedContinuousFunction.mkOfBound_coe,
+       ContinuousMap.coe_mk,BoundedContinuousFunction.coe_add,
+-      BoundedContinuousFunction.coe_smul,Pi.add_apply,smul_eq_mul]
++      BoundedContinuousFunction.coe_smul,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+     rw [← Real.exp_add]
+     congr 1
+     ring
+@@ -147,7 +151,7 @@
+     simp only [Pi.mul_apply,
+       expBCF,BoundedContinuousFunction.mkOfBound_coe,ContinuousMap.coe_mk,
+       BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_smul,
+-      Pi.add_apply,smul_eq_mul]
++      Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+     rw [show d*(f (x+z)+t*h (x+z))=t*(d*h (x+z))+d*f (x+z) by ring,Real.exp_add]
+     ring
+ 
+@@ -229,7 +233,7 @@
+     ext y
+     simp only [BoundedContinuousFunction.coe_pow,BoundedContinuousFunction.coe_sub,
+       BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_smul,
+-      BoundedContinuousFunction.const_apply,Pi.pow_apply,Pi.sub_apply,Pi.add_apply,smul_eq_mul]
++      BoundedContinuousFunction.const_apply,Pi.pow_apply,Pi.sub_apply,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+     ring
+   rw [he,heatTilt_add,heatTilt_add,heatTilt_smul,heatTilt_const] at hp
+   dsimp only [c] at hp
+--- a/OAI/Probability/Perceptron/Variational/IntegrableProdConditionalSquare.lean
++++ b/OAI/Probability/Perceptron/Variational/IntegrableProdConditionalSquare.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.PiMarkLaw
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.PiMarkLaw
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Variational/MarkedTotalBiasedLaw.lean
++++ b/OAI/Probability/Perceptron/Variational/MarkedTotalBiasedLaw.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.StableTotalBiasedLaw
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.StableTotalBiasedLaw
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+@@ -261,7 +265,7 @@
+   unfold markedTotalBiasedLaw normalizedMeasure
+   rw [lintegral_smul_measure,withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ,
+     lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) (markedOrderedDistinctMass_measurable rs hm z)]
+-  simp only [smul_eq_mul,Pi.mul_apply]
++  simp only [Pi.smul_apply,smul_eq_mul,Pi.mul_apply]
+   rw [div_eq_mul_inv,mul_comm]
+   congr 1
+   apply lintegral_congr_ae
+@@ -362,7 +366,7 @@
+         (η.withDensity (fun p => ENNReal.ofReal (Real.exp p.1)))) = _
+     rw [normalizedMeasure,lintegral_smul_measure,htotal,
+       lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) hmeas]
+-    simp only [smul_eq_mul,Pi.mul_apply]
++    simp only [Pi.smul_apply,smul_eq_mul,Pi.mul_apply]
+     rw [← lintegral_const_mul' _ _ (ENNReal.inv_ne_top.mpr (ENNReal.ofReal_ne_zero_iff.mpr hp))]
+     have hpoint : (fun p : ℝ × S => (ENNReal.ofReal (markedStableTotal η))⁻¹ *
+         (ENNReal.ofReal (Real.exp p.1)*(if ∃ i, z i = p.1 then 0 else
+--- a/OAI/Probability/Perceptron/Variational/NormSquareBand.lean
++++ b/OAI/Probability/Perceptron/Variational/NormSquareBand.lean
+@@ -1,6 +1,10 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Sphere.SphereIsometryMap
+-import OAI.Probability.Perceptron.Pressure.FiniteTerminal
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Sphere.SphereIsometryMap
++public import OAI.Probability.Perceptron.Pressure.FiniteTerminal
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Variational/PiMarkLaw.lean
++++ b/OAI/Probability/Perceptron/Variational/PiMarkLaw.lean
+@@ -1,5 +1,11 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.ProductMarkLaw
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.ProductMarkLaw
++
++@[expose] public section
++
++set_option maxHeartbeats 800000
+ 
+ namespace OAI
+ 
+@@ -24,7 +30,9 @@
+       ∑ i, Real.log (∫ s, Real.exp (b*f i s) ∂(ν i : Measure S))/b := by
+   simp_rw [Finset.mul_sum,Real.exp_sum]
+   constructor
+-  · exact Integrable.fintype_prod hI
++  · change Integrable (fun s : ι → S => ∏ i, Real.exp (b*f i (s i)))
++      (Measure.pi (fun i => (ν i : Measure S)))
++    exact Integrable.fintype_prod (f := fun i s => Real.exp (b*f i s)) hI
+   · change Real.log (∫ s, ∏ i, Real.exp (b*f i (s i)) ∂Measure.pi (fun i => (ν i : Measure S)))/b = _
+     rw [integral_fintype_prod_eq_prod (fun i s => Real.exp (b*f i s)),Real.log_prod (fun i _ => (integral_exp_pos (hI i)).ne'),Finset.sum_div]
+ 
+@@ -409,7 +417,7 @@
+   have hright : dist (b+δ) b < η := by simpa [Real.dist_eq,abs_of_nonneg hδ.le] using hdη
+   obtain ⟨hl,hlp⟩ := hboth hleft
+   obtain ⟨hr,hrp⟩ := hboth hright
+-  simp only [Real.norm_eq_abs,smul_eq_mul] at hl hr
++  simp only [Real.norm_eq_abs,Pi.smul_apply,smul_eq_mul] at hl hr
+   have hdl : b-δ-b = -δ := by ring
+   have hdr : b+δ-b = δ := by ring
+   rw [hdl,abs_neg,abs_of_pos hδ] at hl
+--- a/OAI/Probability/Perceptron/Variational/ProductMarkLaw.lean
++++ b/OAI/Probability/Perceptron/Variational/ProductMarkLaw.lean
+@@ -1,5 +1,11 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Cascade.DecoratedWeightedTotal
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Cascade.DecoratedWeightedTotal
++
++@[expose] public section
++
++set_option maxHeartbeats 1600000
+ 
+ namespace OAI
+ 
+@@ -78,7 +84,12 @@
+         (fun p : (X×Y)×(S×T) => (step₁ (p.1.1,p.2.1),step₂ (p.1.2,p.2.2))) n (fun i => z i.succ)
+           (fun q => H q.1+G q.2) (step₁ (x,p.1),step₂ (y,p.2))) ∂(ν : Measure S).prod (ρ : Measure T))/(z 0) = _
+     simp_rw [ih (fun i => z i.succ) (fun i => hz i.succ) hHtail hGtail]
+-    exact fractional_log_moment_prod_add (ν : Measure S) (ρ : Measure T) (z 0) (hHroot x) (hGroot y)
++    have h := fractional_log_moment_prod_add (ν : Measure S) (ρ : Measure T) (z 0)
++      (f := fun s => finiteCascadeLogRecursion ν step₁ n (fun i => z i.succ) H (step₁ (x,s)))
++      (g := fun t => finiteCascadeLogRecursion ρ step₂ n (fun i => z i.succ) G (step₂ (y,t)))
++      (hHroot x) (hGroot y)
++    rw [h]
++    rfl
+ 
+ lemma real_quadratic_complete_square {b : ℝ} (hb : b ≠ 0) (c d y : ℝ) :
+     Real.exp (-b*y^2+c*y+d) =
+@@ -112,7 +123,7 @@
+   rw [gaussianReal_of_var_ne_zero _ (by norm_num : (1 : ℝ≥0) ≠ 0),
+     integrable_withDensity_iff_integrable_smul' (measurable_gaussianPDF _ _)
+       (ae_of_all _ fun _ => gaussianPDF_lt_top)]
+-  simp only [smul_eq_mul]
++  simp only [Pi.smul_apply,smul_eq_mul]
+   have he : (fun y : ℝ => (gaussianPDF 0 1 y).toReal * Real.exp (a*y^2+c*y+d)) =
+       (fun y : ℝ => (Real.sqrt (2*Real.pi))⁻¹ * Real.exp (-(1/2-a)*y^2+c*y+d)) := by
+     funext y
+@@ -125,7 +136,7 @@
+     (∫ y, Real.exp (a*y^2+c*y+d) ∂gaussianReal 0 1) =
+       Real.exp (d+c^2/(4*(1/2-a))) / Real.sqrt (1-2*a) := by
+   rw [integral_gaussianReal_eq_integral_smul (by norm_num : (1 : ℝ≥0) ≠ 0)]
+-  simp only [smul_eq_mul,standardGaussian_quadratic_density]
++  simp only [Pi.smul_apply,smul_eq_mul,standardGaussian_quadratic_density]
+   rw [integral_const_mul,real_quadratic_integral (by linarith : 0 < 1/2-a)]
+   have hratio : Real.sqrt (Real.pi/(1/2-a)) = Real.sqrt (2*Real.pi)/Real.sqrt (1-2*a) := by
+     rw [←Real.sqrt_div (by positivity)]
+--- a/OAI/Probability/Perceptron/Variational/StableLaplaceConstant.lean
++++ b/OAI/Probability/Perceptron/Variational/StableLaplaceConstant.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.StableLogIntensity
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.StableLogIntensity
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Variational/StableLogIntensity.lean
++++ b/OAI/Probability/Perceptron/Variational/StableLogIntensity.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Cascade.PoissonLaplace
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Cascade.PoissonLaplace
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+@@ -349,19 +353,22 @@
+ lemma stablePoisson_total_positive {b : ℝ} (hb : 0 < b) :
+     ∀ᵐ η ∂poissonRandomMeasureLaw (stableLogIntensity b),
+       0 < ∫⁻ x, ENNReal.ofReal (Real.exp x) ∂η :=
+-  poissonRandomMeasureLaw_lintegral_pos_of_infinite _ (stableLogIntensity_univ hb)
+-    Real.measurable_exp Real.exp_pos
++  poissonRandomMeasureLaw_lintegral_pos_of_infinite (stableLogIntensity b) (stableLogIntensity_univ hb)
++    (f := Real.exp) Real.measurable_exp Real.exp_pos
+ 
+ lemma standardGaussian_density_deriv (x : ℝ) :
+     HasDerivAt (gaussianPDFReal 0 1) (-x * gaussianPDFReal 0 1 x) x := by
+   have hd := (((hasDerivAt_id x).pow 2).neg.div_const 2).exp.const_mul
+     (Real.sqrt (2 * Real.pi))⁻¹
+-  convert! hd using 1
+-  · funext y
++  have e : gaussianPDFReal 0 1 =
++      fun y => (Real.sqrt (2 * Real.pi))⁻¹ * Real.exp (-(id y ^ 2) / 2) := by
++    funext y
+     simp [gaussianPDFReal]
+-  · simp only [gaussianPDFReal,NNReal.coe_one,mul_one,sub_zero,Pi.neg_apply,Pi.pow_apply,id_eq,Nat.cast_ofNat]
+-    norm_num
+-    ring
++  rw [e]
++  convert hd using 1
++  simp only [id_eq]
++  norm_num
++  ring
+ 
+ lemma standardGaussian_density_mul_integrable :
+     Integrable (fun x : ℝ => x * gaussianPDFReal 0 1 x) := by
+--- a/OAI/Probability/Perceptron/Variational/StableMassKernel.lean
++++ b/OAI/Probability/Perceptron/Variational/StableMassKernel.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Cascade.StableCascade
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Cascade.StableCascade
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/OAI/Probability/Perceptron/Variational/StableTotalBiasedLaw.lean
++++ b/OAI/Probability/Perceptron/Variational/StableTotalBiasedLaw.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Variational.StableMassKernel
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Variational.StableMassKernel
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+@@ -95,7 +99,7 @@
+   unfold stableTotalBiasedLaw normalizedMeasure
+   rw [lintegral_smul_measure,withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ,
+     lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) (stableOrderedDistinctMass_measurable rs z)]
+-  simp only [smul_eq_mul,Pi.mul_apply]
++  simp only [Pi.smul_apply,smul_eq_mul,Pi.mul_apply]
+   rw [div_eq_mul_inv,mul_comm]
+   congr 1
+   apply lintegral_congr_ae
+@@ -242,7 +246,7 @@
+         (η.withDensity (fun x => ENNReal.ofReal (Real.exp x)))) = _
+     rw [normalizedMeasure,lintegral_smul_measure,htotal,
+       lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) hm]
+-    simp only [smul_eq_mul,Pi.mul_apply]
++    simp only [Pi.smul_apply,smul_eq_mul,Pi.mul_apply]
+     rw [← lintegral_const_mul' _ _ (ENNReal.inv_ne_top.mpr (ENNReal.ofReal_ne_zero_iff.mpr hp))]
+     have hpoint : (fun x => (ENNReal.ofReal (stablePoissonTotal η))⁻¹ *
+         (ENNReal.ofReal (Real.exp x)*(if ∃ i, z i = x then 0 else
+--- a/OAI/Probability/Perceptron/Variational/Trial.lean
++++ b/OAI/Probability/Perceptron/Variational/Trial.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import OAI.Probability.Perceptron.Model
++module
++
++public import Mathlib
++public import OAI.Probability.Perceptron.Model
++
++@[expose] public section
+ 
+ namespace OAI
+ 
+--- a/FormalConjecturesProofs/Artin/CyclotomicQuadratic.lean
++++ b/FormalConjecturesProofs/Artin/CyclotomicQuadratic.lean
+@@ -218,7 +218,7 @@
+     let u : (ZMod p)ˣ := Units.map (ZMod.castHom hpk (ZMod p)).toMonoidHom a
+     have hσζ : σ ζ = ζ ^ (a : ZMod k).val := by
+       have hspec := hζ.autToPow_spec ℚ σ
+-      simp [e, a]
++      exact hspec.symm
+     have hcast_u : (u : ZMod p) = ((a : ZMod k).val : ZMod p) := by
+       change ZMod.castHom hpk (ZMod p) (a : ZMod k) = ((a : ZMod k).val : ZMod p)
+       rw [← map_natCast (ZMod.castHom hpk (ZMod p)), ZMod.natCast_zmod_val]
+--- a/FormalConjecturesProofs/Artin/DedekindContinuation.lean
++++ b/FormalConjecturesProofs/Artin/DedekindContinuation.lean
+@@ -786,7 +786,7 @@
+       positivity
+     have hcont : ContinuousOn (fun t : ℝ => t ^ ((w.mult : ℝ) * σ - 1) *
+         Real.exp (-(Real.pi * (w.mult : ℝ) * (w x) ^ 2) * t ^ (2 : ℝ))) (Set.Ioi 0) :=
+-      (ContinuousOn.rpow_const continuousOn_id (fun t ht => Or.inl ht.ne')).mul
++      (ContinuousOn.rpow_const continuousOn_id (fun t (ht : t ∈ Set.Ioi (0:ℝ)) => Or.inl (Set.mem_Ioi.mp ht).ne')).mul
+         (Real.continuous_exp.comp_continuousOn
+           (continuousOn_const.mul (ContinuousOn.rpow_const continuousOn_id
+             (fun t ht => Or.inl ht.ne'))))
+@@ -1865,7 +1865,7 @@
+       intro c _
+       refine (ENNReal.measurable_ofReal.comp_aemeasurable ?_)
+       have hc : ContinuousOn (fun t : ℝ => t ^ (σ - 1) * ((heckeF (rep c) t).re - 1)) (Set.Ioi 0) :=
+-        (ContinuousOn.rpow_const continuousOn_id fun t ht => Or.inl ht.ne').mul
++        (ContinuousOn.rpow_const continuousOn_id fun t (ht : t ∈ Set.Ioi (0:ℝ)) => Or.inl (Set.mem_Ioi.mp ht).ne').mul
+           ((Complex.continuous_re.comp_continuousOn
+             (continuousOn_heckeF (rep c))).sub continuousOn_const)
+       exact hc.aemeasurable measurableSet_Ioi
+--- a/FormalConjecturesProofs/Erdos418CototientFC.lean
++++ b/FormalConjecturesProofs/Erdos418CototientFC.lean
+@@ -274,7 +274,7 @@
+     have hqu : q ∣ u := ⟨q * c, by rw [hc]; ring⟩
+     have hqφ : q ∣ φ u := by
+       have : u = q * (q * c) := by rw [hc]; ring
+-      rw [this, Nat.totient_mul_of_prime_of_dvd hq (dvd_mul_right q c)]
++      rw [this, Nat.totient_mul_of_dvd (dvd_mul_right q c)]
+       exact dvd_mul_right _ _
+     have h2M : q ∣ 2 * bsM := h ▸ Nat.dvd_sub (dvd_mul_of_dvd_right hqu 2) hqφ
+     have hqodd : ¬ q ∣ 2 := by
 --- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/Gain/Variation.lean
 +++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/Gain/Variation.lean
 @@ -1,5 +1,7 @@
@@ -35,25 +1875,6 @@
      rw [hom r hr, div_lt_iff₀ h]
  
  open scoped Topology in
---- a/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean
-+++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean
-@@ -75,6 +75,7 @@
-   have he := AlgHom.IsArithFrobAt.apply_of_pow_eq_one hg
-     hz.toInteger_isPrimitiveRoot.pow_eq_one hn
-   rw [← hw.over] at he
-+  rw [← Ideal.absNorm_eq_natCard] at he
-   change g • hz.toInteger = hz.toInteger ^ v.asIdeal.absNorm at he
-   rw [v.absNorm_of_rank_one (Module.finrank_self ℚ)] at he
-   have hpow : g (zeta q ℚ F) = zeta q ℚ F ^ v.resPrime.val := by
-@@ -234,7 +235,7 @@
-   let f := RingOfIntegers.mapRingEquiv e
-   let r := f.symm.idealComapOrderIso.toEquiv
-   have he (I) : I.absNorm = (r I).absNorm := by
--    rw [Ideal.absNorm_apply, Ideal.absNorm_apply]
-+    rw [Ideal.absNorm_eq_natCard, Ideal.absNorm_eq_natCard]
-     exact Nat.card_congr (Ideal.quotientEquiv I (r I) f (Ideal.map_comap_of_equiv f).symm).toEquiv
-   exact congrArg LSeries (funext fun n => congrArg Nat.cast
-     (Nat.card_congr (r.subtypeEquiv (fun I => by rw [he]))))
 --- a/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/Galois.lean
 +++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/Galois.lean
 @@ -70,6 +70,11 @@
@@ -750,467 +2571,3 @@
  public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
  public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
  public import Mathlib.Basic.Real.Sign
---- a/OAI/Probability/Perceptron/Cascade/PoissonWeightedTotal.lean
-+++ b/OAI/Probability/Perceptron/Cascade/PoissonWeightedTotal.lean
-@@ -1,6 +1,8 @@
- import Mathlib
- import OAI.Probability.Perceptron.Cascade.StablePoissonTotalLogMemLpTwo
- 
-+set_option maxHeartbeats 1600000
-+
- namespace OAI
- 
- noncomputable section
-@@ -88,8 +90,10 @@
-     _ = ∫⁻ ξ, ∫⁻ x, ∫⁻ η, H (Measure.dirac x+η+ξ,x) ∂P ∂ν ∂Q := by
-       apply lintegral_congr
-       intro ξ
--      exact poissonRandomMeasureLaw_mecke_finite ν (hH.comp
--        (by fun_prop : Measurable (fun p : Measure S × S => (p.1+ξ,p.2))))
-+      have hHξ : Measurable (fun p : Measure S × S => H (p.1+ξ,p.2)) :=
-+        hH.comp (by fun_prop : Measurable (fun p : Measure S × S => (p.1+ξ,p.2)))
-+      exact poissonRandomMeasureLaw_mecke_finite ν
-+        (H := fun p : Measure S × S => H (p.1+ξ,p.2)) hHξ
-     _ = ∫⁻ x, ∫⁻ ξ, ∫⁻ η, H (Measure.dirac x+η+ξ,x) ∂P ∂Q ∂ν := by
-       apply lintegral_lintegral_swap
-       exact (hH.comp (by fun_prop : Measurable (fun p : (Measure S × S) × Measure S =>
---- a/OAI/Probability/Perceptron/Cascade/WeightedTotalBiasedLaw.lean
-+++ b/OAI/Probability/Perceptron/Cascade/WeightedTotalBiasedLaw.lean
-@@ -54,7 +54,7 @@
-   simp_rw [hpw,ENNReal.ofReal_mul (Real.rpow_nonneg (Real.exp_pos c).le a)]
-   have he := withDensity_smul' (μ := poissonRandomMeasureLaw ((stableLogIntensity b).prod ν))
-     (ENNReal.ofReal ((Real.exp c)^a)) (fun η => ENNReal.ofReal (poissonWeightedTotal F η^a)) ENNReal.ofReal_ne_top
--  simp only [Pi.smul_def,smul_eq_mul] at he
-+  simp only [Pi.smul_def,Pi.smul_apply,smul_eq_mul] at he
-   rw [he,normalizedMeasure_smul _
-     (ENNReal.ofReal_ne_zero_iff.mpr (Real.rpow_pos_of_pos (Real.exp_pos c) a)) ENNReal.ofReal_ne_top]
- 
-@@ -106,7 +106,7 @@
-   have he := withDensity_smul' (μ := ν) (ENNReal.ofReal M)⁻¹
-     (fun x => ENNReal.ofReal (Real.exp (b*X x)))
-     (ENNReal.inv_ne_top.mpr (ENNReal.ofReal_ne_zero_iff.mpr hMpos))
--  simp only [Pi.smul_def,smul_eq_mul] at he
-+  simp only [Pi.smul_def,Pi.smul_apply,smul_eq_mul] at he
-   rw [he]
-   unfold exponentialMarkTilt normalizedMeasure
-   rw [withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ,
---- a/OAI/Probability/Perceptron/Interpolation/FiniteOverlap.lean
-+++ b/OAI/Probability/Perceptron/Interpolation/FiniteOverlap.lean
-@@ -308,7 +308,7 @@
-     convert (show μ.real ∅ = 0 from measureReal_empty) using 1
-     apply measureReal_congr
-     filter_upwards [ha] with ω hω
--    change (a ω = x ∧ v ω = y) = False
-+    change (a ω = x ∧ v ω = y) ↔ False
-     simp [hω, hx]
- 
- lemma finiteGG_of_ge_two {L : Type*} [Fintype L] [MeasurableSpace L]
---- a/OAI/Probability/Perceptron/Pressure/TerminalVariational.lean
-+++ b/OAI/Probability/Perceptron/Pressure/TerminalVariational.lean
-@@ -80,7 +80,7 @@
-     Indep (eventuallyMeasurableSpace m (ae μ)) n μ := by
-   rw [Indep_iff] at h ⊢
-   rintro A B ⟨A', hA', hAA'⟩ hB
--  rw [measure_congr (hAA'.inter (Filter.EventuallyEq.refl (ae μ) B)), measure_congr hAA']
-+  rw [measure_congr (hAA'.inter Filter.EventuallyEqSet.rfl), measure_congr hAA']
-   exact h A' B hA' hB
- 
- lemma nullSigma_le_eventuallyMeasurable (P : Measure BrownianPath)
---- a/OAI/Probability/Perceptron/Sphere/SphereBridge.lean
-+++ b/OAI/Probability/Perceptron/Sphere/SphereBridge.lean
-@@ -564,7 +564,7 @@
-   have Hlog := Real.log_le_log (hA (a*R+c*S)) Hr
-   rw [Real.log_mul (Real.rpow_pos_of_pos (hA R) a).ne' (Real.rpow_pos_of_pos (hA S) c).ne',
-     Real.log_rpow (hA R),Real.log_rpow (hA S)] at Hlog
--  simp only [smul_eq_mul]
-+  simp only [Pi.smul_apply,smul_eq_mul]
-   change Real.log ((A (a*R+c*S)).toReal/B) ≤ a*Real.log ((A R).toReal/B)+c*Real.log ((A S).toReal/B)
-   rw [Real.log_div (hA _).ne' h0.ne',Real.log_div (hA R).ne' h0.ne',Real.log_div (hA S).ne' h0.ne']
-   have hh := congrArg (fun t : ℝ => t * Real.log B) hac
---- a/OAI/Probability/Perceptron/Sphere/SphereIsometryMap.lean
-+++ b/OAI/Probability/Perceptron/Sphere/SphereIsometryMap.lean
-@@ -1,6 +1,8 @@
- import Mathlib
- import OAI.Probability.Perceptron.Variational.StableLogIntensity
- 
-+set_option maxHeartbeats 1600000
-+
- namespace OAI
- 
- noncomputable section
---- a/OAI/Probability/Perceptron/Variational/BcfEvalRingHom.lean
-+++ b/OAI/Probability/Perceptron/Variational/BcfEvalRingHom.lean
-@@ -333,7 +333,7 @@
-     ext z
-     simp only [Jet3.exp,BoundedContinuousFunction.coe_smul,BoundedContinuousFunction.coe_add,
-       BoundedContinuousFunction.coe_mul,BoundedContinuousFunction.coe_pow,
--      Pi.add_apply,Pi.mul_apply,Pi.pow_apply,smul_eq_mul]
-+      Pi.add_apply,Pi.mul_apply,Pi.pow_apply,Pi.smul_apply,smul_eq_mul]
-     ring
-   have hf1 : (g.exp d).d1 = (d : ℝ) • (expBCF d g.f*g.d1) := rfl
-   change heatTilt s d g.f (heatGenerator d g) x = _
-@@ -423,7 +423,11 @@
-     (gaussianAverage_hasDerivAt s A A' hA x) (gaussianAverage_exp_pos s d f x).ne'
-   change HasDerivAt (fun y => gaussianAverage s (A*h) y / gaussianAverage s A y) _ x
-   apply he.congr_deriv
--  have hmul : A'*h = (d:ℝ) • (A*(f'*h)) := by ext y; dsimp [A']; ring
-+  have hmul : A'*h = (d:ℝ) • (A*(f'*h)) := by
-+    ext y
-+    simp only [A', BoundedContinuousFunction.coe_mul, BoundedContinuousFunction.coe_smul,
-+      Pi.mul_apply, Pi.smul_apply, smul_eq_mul]
-+    ring
-   rw [gaussianAverage_add,hmul,gaussianAverage_smul]
-   symm
-   change (gaussianAverage s (A*h') x/gaussianAverage s A x) +
---- a/OAI/Probability/Perceptron/Variational/BoundedC1.lean
-+++ b/OAI/Probability/Perceptron/Variational/BoundedC1.lean
-@@ -108,7 +108,7 @@
-     ext x
-     simp only [heatGenerator,BoundedContinuousFunction.coe_sub,BoundedContinuousFunction.coe_smul,
-       BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_pow,Pi.sub_apply,
--      Pi.add_apply,Pi.pow_apply,smul_eq_mul]
-+      Pi.add_apply,Pi.pow_apply,Pi.smul_apply,smul_eq_mul]
-     ring
-   have hh := congrArg (heatTiltCLM s.toNNReal d u.f) hg
-   rw [map_sub,map_smul] at hh
-@@ -169,7 +169,7 @@
-   ext x
-   simp only [heatGenerator,BoundedContinuousFunction.coe_sub,BoundedContinuousFunction.coe_smul,
-     BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_pow,Pi.sub_apply,
--    Pi.add_apply,Pi.pow_apply,smul_eq_mul]
-+    Pi.add_apply,Pi.pow_apply,Pi.smul_apply,smul_eq_mul]
-   ring
- 
- def firstHeatGenerator (g : Jet3) (ps : List HeatIntervalParam) (θ : ℝ) : ℝ→ᵇ ℝ :=
---- a/OAI/Probability/Perceptron/Variational/CovarianceMatrix.lean
-+++ b/OAI/Probability/Perceptron/Variational/CovarianceMatrix.lean
-@@ -1,6 +1,8 @@
- import Mathlib
- import OAI.Probability.Perceptron.Model
- 
-+set_option maxHeartbeats 1600000
-+
- namespace OAI
- 
- noncomputable section
-@@ -55,8 +57,15 @@
- lemma gaussianCovariance_integral_continuous {ι : Type*} [Fintype ι] [DecidableEq ι]
-     (f : EuclideanSpace ℝ ι →ᵇ ℝ) :
-     Continuous (fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
--      ∫ x, f x ∂multivariateGaussian p.1 p.2.val) :=
--  (ProbabilityMeasure.continuous_integral_boundedContinuousFunction f).comp gaussianCovarianceLaw_continuous
-+      ∫ x, f x ∂multivariateGaussian p.1 p.2.val) := by
-+  have h := (ProbabilityMeasure.continuous_integral_boundedContinuousFunction f).comp
-+    (gaussianCovarianceLaw_continuous (ι := ι))
-+  have e : ((fun μ : ProbabilityMeasure (EuclideanSpace ℝ ι) => ∫ x, f x ∂μ) ∘
-+      gaussianCovarianceLaw) = (fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
-+        ∫ x, f x ∂multivariateGaussian p.1 p.2.val) := by
-+    funext p
-+    rfl
-+  exact e ▸ h
- 
- lemma gaussianCovariance_integral_tendsto {ι : Type*} [Fintype ι] [DecidableEq ι]
-     {m : ℕ → EuclideanSpace ℝ ι} {m₀ : EuclideanSpace ℝ ι}
-@@ -65,7 +74,14 @@
-     (f : EuclideanSpace ℝ ι →ᵇ ℝ) :
-     Tendsto (fun n => ∫ x, f x ∂multivariateGaussian (m n) (C n).val) atTop
-       (𝓝 (∫ x, f x ∂multivariateGaussian m₀ C₀.val)) :=
--  (gaussianCovariance_integral_continuous f).continuousAt.tendsto.comp (hm.prodMk_nhds hC)
-+  by
-+  have h := (gaussianCovariance_integral_continuous f).continuousAt.tendsto.comp (hm.prodMk_nhds hC)
-+  have e : ((fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
-+      ∫ x, f x ∂multivariateGaussian p.1 p.2.val) ∘ fun n => (m n, C n)) =
-+      fun n => ∫ x, f x ∂multivariateGaussian (m n) (C n).val := by
-+    funext n
-+    rfl
-+  exact e ▸ h
- 
- section GaussianRows
- variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-@@ -156,7 +172,17 @@
-     (f : EuclideanSpace ℝ ι →ᵇ ℝ) : CovarianceMatrix ι →ᵇ ℝ :=
-   BoundedContinuousFunction.mkOfBound
-     ⟨fun C => ∫ z, f z ∂multivariateGaussian 0 C.val,
--      (gaussianCovariance_integral_continuous f).comp (continuous_const.prodMk continuous_id)⟩
-+      (by
-+        have h := (gaussianCovariance_integral_continuous f).comp
-+          ((continuous_const (y := (0 : EuclideanSpace ℝ ι))).prodMk
-+            (continuous_id (X := CovarianceMatrix ι)))
-+        have e : ((fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
-+            ∫ x, f x ∂multivariateGaussian p.1 p.2.val) ∘
-+              fun C : CovarianceMatrix ι => ((0 : EuclideanSpace ℝ ι), C)) =
-+            fun C : CovarianceMatrix ι => ∫ z, f z ∂multivariateGaussian 0 C.val := by
-+          funext C
-+          rfl
-+        exact e ▸ h)⟩
-     (2*‖f‖) (by
-       intro C D
-       calc
---- a/OAI/Probability/Perceptron/Variational/HeatLogBCF.lean
-+++ b/OAI/Probability/Perceptron/Variational/HeatLogBCF.lean
-@@ -102,18 +102,17 @@
-   d3 := expBCF d g.f * (d^3 • (g.d1^3) + (3*d^2) • (g.d1*g.d2) + d • g.d3)
-   has1 x := by
-     convert! ((g.has1 x).const_mul d).exp using 1
--    dsimp [expBCF]
--    ring
-+    simp [expBCF] <;> ring
-   has2 x := by
-     have he := ((g.has1 x).const_mul d).exp
-     have h := (he.mul (g.has2 x)).const_mul d
-     convert! h using 1
--    dsimp [expBCF]; ring
-+    simp [expBCF] <;> ring
-   has3 x := by
-     have he := ((g.has1 x).const_mul d).exp
-     have h := he.mul (((g.has2 x).pow 2).const_mul (d^2) |>.add ((g.has3 x).const_mul d))
-     convert! h using 1
--    dsimp [expBCF]; ring
-+    simp [expBCF] <;> ring
- 
- lemma inv_bcf_bound {g : ℝ →ᵇ ℝ} {c : ℝ} (hc : 0 < c) (hg : ∀ x, c ≤ g x) (x : ℝ) :
-     |(g x)⁻¹| ≤ c⁻¹ := by
-@@ -161,7 +160,7 @@
-       have hi := invBCF_hasDerivAt A.f A.d1 c hc hA A.has1 x
-       have hh := ((A.has2 x).mul hi).const_mul (d : ℝ)⁻¹
-       convert! hh using 1
--      dsimp only [BoundedContinuousFunction.coe_smul, BoundedContinuousFunction.coe_mul,
-+      simp only [BoundedContinuousFunction.coe_smul, BoundedContinuousFunction.coe_mul,
-         BoundedContinuousFunction.coe_sub, BoundedContinuousFunction.coe_pow,
-         Pi.smul_apply, smul_eq_mul, Pi.mul_apply, Pi.sub_apply, Pi.pow_apply]
-       ring
-@@ -169,7 +168,7 @@
-       have hi := invBCF_hasDerivAt A.f A.d1 c hc hA A.has1 x
-       have hh := (((A.has3 x).mul hi).sub (((A.has2 x).pow 2).mul (hi.pow 2))).const_mul (d : ℝ)⁻¹
-       convert! hh using 1
--      dsimp only [BoundedContinuousFunction.coe_smul, BoundedContinuousFunction.coe_mul,
-+      simp only [BoundedContinuousFunction.coe_smul, BoundedContinuousFunction.coe_mul,
-         BoundedContinuousFunction.coe_sub, BoundedContinuousFunction.coe_add,
-         BoundedContinuousFunction.coe_pow, Pi.smul_apply, smul_eq_mul, Pi.mul_apply,
-         Pi.sub_apply, Pi.add_apply, Pi.pow_apply]
---- a/OAI/Probability/Perceptron/Variational/HeatTilt.lean
-+++ b/OAI/Probability/Perceptron/Variational/HeatTilt.lean
-@@ -113,7 +113,7 @@
- lemma gaussianAverage_affine (s : ℝ≥0) (f h : ℝ →ᵇ ℝ) (t x : ℝ) :
-     gaussianAverage s (f+t • h : ℝ →ᵇ ℝ) x = gaussianAverage s f x + t * gaussianAverage s h x := by
-   simp only [gaussianAverage,BoundedContinuousFunction.coe_add,
--    BoundedContinuousFunction.coe_smul,Pi.add_apply,smul_eq_mul]
-+    BoundedContinuousFunction.coe_smul,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
-   rw [integral_add (gaussianAverage_integrable s f x)
-     ((gaussianAverage_integrable s h x).const_mul t), integral_const_mul]
- 
-@@ -136,7 +136,7 @@
-     filter_upwards [] with z
-     simp only [expBCF,BoundedContinuousFunction.mkOfBound_coe,
-       ContinuousMap.coe_mk,BoundedContinuousFunction.coe_add,
--      BoundedContinuousFunction.coe_smul,Pi.add_apply,smul_eq_mul]
-+      BoundedContinuousFunction.coe_smul,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
-     rw [← Real.exp_add]
-     congr 1
-     ring
-@@ -147,7 +147,7 @@
-     simp only [Pi.mul_apply,
-       expBCF,BoundedContinuousFunction.mkOfBound_coe,ContinuousMap.coe_mk,
-       BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_smul,
--      Pi.add_apply,smul_eq_mul]
-+      Pi.add_apply,Pi.smul_apply,smul_eq_mul]
-     rw [show d*(f (x+z)+t*h (x+z))=t*(d*h (x+z))+d*f (x+z) by ring,Real.exp_add]
-     ring
- 
-@@ -229,7 +229,7 @@
-     ext y
-     simp only [BoundedContinuousFunction.coe_pow,BoundedContinuousFunction.coe_sub,
-       BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_smul,
--      BoundedContinuousFunction.const_apply,Pi.pow_apply,Pi.sub_apply,Pi.add_apply,smul_eq_mul]
-+      BoundedContinuousFunction.const_apply,Pi.pow_apply,Pi.sub_apply,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
-     ring
-   rw [he,heatTilt_add,heatTilt_add,heatTilt_smul,heatTilt_const] at hp
-   dsimp only [c] at hp
---- a/OAI/Probability/Perceptron/Variational/MarkedTotalBiasedLaw.lean
-+++ b/OAI/Probability/Perceptron/Variational/MarkedTotalBiasedLaw.lean
-@@ -261,7 +261,7 @@
-   unfold markedTotalBiasedLaw normalizedMeasure
-   rw [lintegral_smul_measure,withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ,
-     lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) (markedOrderedDistinctMass_measurable rs hm z)]
--  simp only [smul_eq_mul,Pi.mul_apply]
-+  simp only [Pi.smul_apply,smul_eq_mul,Pi.mul_apply]
-   rw [div_eq_mul_inv,mul_comm]
-   congr 1
-   apply lintegral_congr_ae
-@@ -362,7 +362,7 @@
-         (η.withDensity (fun p => ENNReal.ofReal (Real.exp p.1)))) = _
-     rw [normalizedMeasure,lintegral_smul_measure,htotal,
-       lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) hmeas]
--    simp only [smul_eq_mul,Pi.mul_apply]
-+    simp only [Pi.smul_apply,smul_eq_mul,Pi.mul_apply]
-     rw [← lintegral_const_mul' _ _ (ENNReal.inv_ne_top.mpr (ENNReal.ofReal_ne_zero_iff.mpr hp))]
-     have hpoint : (fun p : ℝ × S => (ENNReal.ofReal (markedStableTotal η))⁻¹ *
-         (ENNReal.ofReal (Real.exp p.1)*(if ∃ i, z i = p.1 then 0 else
---- a/OAI/Probability/Perceptron/Variational/PiMarkLaw.lean
-+++ b/OAI/Probability/Perceptron/Variational/PiMarkLaw.lean
-@@ -1,6 +1,8 @@
- import Mathlib
- import OAI.Probability.Perceptron.Variational.ProductMarkLaw
- 
-+set_option maxHeartbeats 800000
-+
- namespace OAI
- 
- noncomputable section
-@@ -24,7 +26,9 @@
-       ∑ i, Real.log (∫ s, Real.exp (b*f i s) ∂(ν i : Measure S))/b := by
-   simp_rw [Finset.mul_sum,Real.exp_sum]
-   constructor
--  · exact Integrable.fintype_prod hI
-+  · change Integrable (fun s : ι → S => ∏ i, Real.exp (b*f i (s i)))
-+      (Measure.pi (fun i => (ν i : Measure S)))
-+    exact Integrable.fintype_prod (f := fun i s => Real.exp (b*f i s)) hI
-   · change Real.log (∫ s, ∏ i, Real.exp (b*f i (s i)) ∂Measure.pi (fun i => (ν i : Measure S)))/b = _
-     rw [integral_fintype_prod_eq_prod (fun i s => Real.exp (b*f i s)),Real.log_prod (fun i _ => (integral_exp_pos (hI i)).ne'),Finset.sum_div]
- 
-@@ -409,7 +413,7 @@
-   have hright : dist (b+δ) b < η := by simpa [Real.dist_eq,abs_of_nonneg hδ.le] using hdη
-   obtain ⟨hl,hlp⟩ := hboth hleft
-   obtain ⟨hr,hrp⟩ := hboth hright
--  simp only [Real.norm_eq_abs,smul_eq_mul] at hl hr
-+  simp only [Real.norm_eq_abs,Pi.smul_apply,smul_eq_mul] at hl hr
-   have hdl : b-δ-b = -δ := by ring
-   have hdr : b+δ-b = δ := by ring
-   rw [hdl,abs_neg,abs_of_pos hδ] at hl
---- a/OAI/Probability/Perceptron/Variational/ProductMarkLaw.lean
-+++ b/OAI/Probability/Perceptron/Variational/ProductMarkLaw.lean
-@@ -1,6 +1,8 @@
- import Mathlib
- import OAI.Probability.Perceptron.Cascade.DecoratedWeightedTotal
- 
-+set_option maxHeartbeats 1600000
-+
- namespace OAI
- 
- noncomputable section
-@@ -78,7 +80,12 @@
-         (fun p : (X×Y)×(S×T) => (step₁ (p.1.1,p.2.1),step₂ (p.1.2,p.2.2))) n (fun i => z i.succ)
-           (fun q => H q.1+G q.2) (step₁ (x,p.1),step₂ (y,p.2))) ∂(ν : Measure S).prod (ρ : Measure T))/(z 0) = _
-     simp_rw [ih (fun i => z i.succ) (fun i => hz i.succ) hHtail hGtail]
--    exact fractional_log_moment_prod_add (ν : Measure S) (ρ : Measure T) (z 0) (hHroot x) (hGroot y)
-+    have h := fractional_log_moment_prod_add (ν : Measure S) (ρ : Measure T) (z 0)
-+      (f := fun s => finiteCascadeLogRecursion ν step₁ n (fun i => z i.succ) H (step₁ (x,s)))
-+      (g := fun t => finiteCascadeLogRecursion ρ step₂ n (fun i => z i.succ) G (step₂ (y,t)))
-+      (hHroot x) (hGroot y)
-+    rw [h]
-+    rfl
- 
- lemma real_quadratic_complete_square {b : ℝ} (hb : b ≠ 0) (c d y : ℝ) :
-     Real.exp (-b*y^2+c*y+d) =
-@@ -112,7 +119,7 @@
-   rw [gaussianReal_of_var_ne_zero _ (by norm_num : (1 : ℝ≥0) ≠ 0),
-     integrable_withDensity_iff_integrable_smul' (measurable_gaussianPDF _ _)
-       (ae_of_all _ fun _ => gaussianPDF_lt_top)]
--  simp only [smul_eq_mul]
-+  simp only [Pi.smul_apply,smul_eq_mul]
-   have he : (fun y : ℝ => (gaussianPDF 0 1 y).toReal * Real.exp (a*y^2+c*y+d)) =
-       (fun y : ℝ => (Real.sqrt (2*Real.pi))⁻¹ * Real.exp (-(1/2-a)*y^2+c*y+d)) := by
-     funext y
-@@ -125,7 +132,7 @@
-     (∫ y, Real.exp (a*y^2+c*y+d) ∂gaussianReal 0 1) =
-       Real.exp (d+c^2/(4*(1/2-a))) / Real.sqrt (1-2*a) := by
-   rw [integral_gaussianReal_eq_integral_smul (by norm_num : (1 : ℝ≥0) ≠ 0)]
--  simp only [smul_eq_mul,standardGaussian_quadratic_density]
-+  simp only [Pi.smul_apply,smul_eq_mul,standardGaussian_quadratic_density]
-   rw [integral_const_mul,real_quadratic_integral (by linarith : 0 < 1/2-a)]
-   have hratio : Real.sqrt (Real.pi/(1/2-a)) = Real.sqrt (2*Real.pi)/Real.sqrt (1-2*a) := by
-     rw [←Real.sqrt_div (by positivity)]
---- a/OAI/Probability/Perceptron/Variational/StableLogIntensity.lean
-+++ b/OAI/Probability/Perceptron/Variational/StableLogIntensity.lean
-@@ -349,19 +349,22 @@
- lemma stablePoisson_total_positive {b : ℝ} (hb : 0 < b) :
-     ∀ᵐ η ∂poissonRandomMeasureLaw (stableLogIntensity b),
-       0 < ∫⁻ x, ENNReal.ofReal (Real.exp x) ∂η :=
--  poissonRandomMeasureLaw_lintegral_pos_of_infinite _ (stableLogIntensity_univ hb)
--    Real.measurable_exp Real.exp_pos
-+  poissonRandomMeasureLaw_lintegral_pos_of_infinite (stableLogIntensity b) (stableLogIntensity_univ hb)
-+    (f := Real.exp) Real.measurable_exp Real.exp_pos
- 
- lemma standardGaussian_density_deriv (x : ℝ) :
-     HasDerivAt (gaussianPDFReal 0 1) (-x * gaussianPDFReal 0 1 x) x := by
-   have hd := (((hasDerivAt_id x).pow 2).neg.div_const 2).exp.const_mul
-     (Real.sqrt (2 * Real.pi))⁻¹
--  convert! hd using 1
--  · funext y
-+  have e : gaussianPDFReal 0 1 =
-+      fun y => (Real.sqrt (2 * Real.pi))⁻¹ * Real.exp (-(id y ^ 2) / 2) := by
-+    funext y
-     simp [gaussianPDFReal]
--  · simp only [gaussianPDFReal,NNReal.coe_one,mul_one,sub_zero,Pi.neg_apply,Pi.pow_apply,id_eq,Nat.cast_ofNat]
--    norm_num
--    ring
-+  rw [e]
-+  convert hd using 1
-+  simp only [id_eq]
-+  norm_num
-+  ring
- 
- lemma standardGaussian_density_mul_integrable :
-     Integrable (fun x : ℝ => x * gaussianPDFReal 0 1 x) := by
---- a/OAI/Probability/Perceptron/Variational/StableTotalBiasedLaw.lean
-+++ b/OAI/Probability/Perceptron/Variational/StableTotalBiasedLaw.lean
-@@ -95,7 +95,7 @@
-   unfold stableTotalBiasedLaw normalizedMeasure
-   rw [lintegral_smul_measure,withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ,
-     lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) (stableOrderedDistinctMass_measurable rs z)]
--  simp only [smul_eq_mul,Pi.mul_apply]
-+  simp only [Pi.smul_apply,smul_eq_mul,Pi.mul_apply]
-   rw [div_eq_mul_inv,mul_comm]
-   congr 1
-   apply lintegral_congr_ae
-@@ -242,7 +242,7 @@
-         (η.withDensity (fun x => ENNReal.ofReal (Real.exp x)))) = _
-     rw [normalizedMeasure,lintegral_smul_measure,htotal,
-       lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) hm]
--    simp only [smul_eq_mul,Pi.mul_apply]
-+    simp only [Pi.smul_apply,smul_eq_mul,Pi.mul_apply]
-     rw [← lintegral_const_mul' _ _ (ENNReal.inv_ne_top.mpr (ENNReal.ofReal_ne_zero_iff.mpr hp))]
-     have hpoint : (fun x => (ENNReal.ofReal (stablePoissonTotal η))⁻¹ *
-         (ENNReal.ofReal (Real.exp x)*(if ∃ i, z i = x then 0 else
---- a/FormalConjecturesProofs/Artin/CyclotomicQuadratic.lean
-+++ b/FormalConjecturesProofs/Artin/CyclotomicQuadratic.lean
-@@ -218,7 +218,7 @@
-     let u : (ZMod p)ˣ := Units.map (ZMod.castHom hpk (ZMod p)).toMonoidHom a
-     have hσζ : σ ζ = ζ ^ (a : ZMod k).val := by
-       have hspec := hζ.autToPow_spec ℚ σ
--      simp [e, a]
-+      exact hspec.symm
-     have hcast_u : (u : ZMod p) = ((a : ZMod k).val : ZMod p) := by
-       change ZMod.castHom hpk (ZMod p) (a : ZMod k) = ((a : ZMod k).val : ZMod p)
-       rw [← map_natCast (ZMod.castHom hpk (ZMod p)), ZMod.natCast_zmod_val]
---- a/FormalConjecturesProofs/Artin/DedekindContinuation.lean
-+++ b/FormalConjecturesProofs/Artin/DedekindContinuation.lean
-@@ -786,7 +786,7 @@
-       positivity
-     have hcont : ContinuousOn (fun t : ℝ => t ^ ((w.mult : ℝ) * σ - 1) *
-         Real.exp (-(Real.pi * (w.mult : ℝ) * (w x) ^ 2) * t ^ (2 : ℝ))) (Set.Ioi 0) :=
--      (ContinuousOn.rpow_const continuousOn_id (fun t ht => Or.inl ht.ne')).mul
-+      (ContinuousOn.rpow_const continuousOn_id (fun t (ht : t ∈ Set.Ioi (0:ℝ)) => Or.inl (Set.mem_Ioi.mp ht).ne')).mul
-         (Real.continuous_exp.comp_continuousOn
-           (continuousOn_const.mul (ContinuousOn.rpow_const continuousOn_id
-             (fun t ht => Or.inl ht.ne'))))
-@@ -1865,7 +1865,7 @@
-       intro c _
-       refine (ENNReal.measurable_ofReal.comp_aemeasurable ?_)
-       have hc : ContinuousOn (fun t : ℝ => t ^ (σ - 1) * ((heckeF (rep c) t).re - 1)) (Set.Ioi 0) :=
--        (ContinuousOn.rpow_const continuousOn_id fun t ht => Or.inl ht.ne').mul
-+        (ContinuousOn.rpow_const continuousOn_id fun t (ht : t ∈ Set.Ioi (0:ℝ)) => Or.inl (Set.mem_Ioi.mp ht).ne').mul
-           ((Complex.continuous_re.comp_continuousOn
-             (continuousOn_heckeF (rep c))).sub continuousOn_const)
-       exact hc.aemeasurable measurableSet_Ioi
---- a/FormalConjecturesProofs/Erdos418CototientFC.lean
-+++ b/FormalConjecturesProofs/Erdos418CototientFC.lean
-@@ -274,7 +274,7 @@
-     have hqu : q ∣ u := ⟨q * c, by rw [hc]; ring⟩
-     have hqφ : q ∣ φ u := by
-       have : u = q * (q * c) := by rw [hc]; ring
--      rw [this, Nat.totient_mul_of_prime_of_dvd hq (dvd_mul_right q c)]
-+      rw [this, Nat.totient_mul_of_dvd (dvd_mul_right q c)]
-       exact dvd_mul_right _ _
-     have h2M : q ∣ 2 * bsM := h ▸ Nat.dvd_sub (dvd_mul_of_dvd_right hqu 2) hqφ
-     have hqodd : ¬ q ∣ 2 := by

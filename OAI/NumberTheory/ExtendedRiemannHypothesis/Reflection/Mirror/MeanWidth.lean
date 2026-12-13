@@ -1,10 +1,15 @@
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.WidthLaw
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Patch
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.CopyLaw
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Placement
+module
+
+public import Mathlib
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.WidthLaw
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Patch
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.CopyLaw
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Placement
 -- For widths of finite sets and their submodularity (`Rates.wid`):
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.FlatLaw
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.FlatLaw
+
+@[expose] public section
 
 /-!
 # Widths: discharging `WidthLaw` via TensorRate

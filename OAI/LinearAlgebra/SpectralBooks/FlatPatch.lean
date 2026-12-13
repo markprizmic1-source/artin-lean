@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.SpectralBooks.ConvexPatch
-import OAI.LinearAlgebra.SpectralBooks.LocalPatch
-import OAI.LinearAlgebra.SpectralBooks.SpineConditioning
-import Mathlib.Analysis.Convex.Hull
+module
+
+public import Mathlib
+public import OAI.LinearAlgebra.SpectralBooks.ConvexPatch
+public import OAI.LinearAlgebra.SpectralBooks.LocalPatch
+public import OAI.LinearAlgebra.SpectralBooks.SpineConditioning
+public import Mathlib.Analysis.Convex.Hull
+
+@[expose] public section
 
 /-! # Passing from interior tangent prices to the price of a Euclidean patch
 

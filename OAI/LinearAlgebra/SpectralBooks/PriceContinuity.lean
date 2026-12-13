@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.SpectralBooks.Width
-import OAI.LinearAlgebra.SpectralBooks.PlacementConvexity
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Analysis.InnerProductSpace.Dual
+module
+
+public import Mathlib
+public import OAI.LinearAlgebra.SpectralBooks.Width
+public import OAI.LinearAlgebra.SpectralBooks.PlacementConvexity
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Analysis.InnerProductSpace.Dual
+
+@[expose] public section
 
 /-! # Uniform support bounds control polytope prices
 

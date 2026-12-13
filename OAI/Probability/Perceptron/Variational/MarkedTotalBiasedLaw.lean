@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.StableTotalBiasedLaw
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.StableTotalBiasedLaw
+
+@[expose] public section
 
 namespace OAI
 

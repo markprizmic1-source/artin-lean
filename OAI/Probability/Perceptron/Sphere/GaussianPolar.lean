@@ -1,6 +1,10 @@
-import Mathlib
-import OAI.Probability.Perceptron.Sphere.SphereBridge
-import OAI.Probability.Perceptron.Sphere.SphereHeat
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Sphere.SphereBridge
+public import OAI.Probability.Perceptron.Sphere.SphereHeat
+
+@[expose] public section
 
 namespace OAI
 

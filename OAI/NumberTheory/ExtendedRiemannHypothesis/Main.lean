@@ -1,10 +1,15 @@
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Rational
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.CriticalLine
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Digit.Exists
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Theorem
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.UnboundedGain
-import OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.CriticalStrip
+module
+
+public import Mathlib
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Rational
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.CriticalLine
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Digit.Exists
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Theorem
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.UnboundedGain
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.CriticalStrip
+
+@[expose] public section
 
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis
 

@@ -1,4 +1,9 @@
-import OAI.Analysis.AffineBernstein.SphereIsometry
+module
+
+public import Mathlib
+public import OAI.Analysis.AffineBernstein.SphereIsometry
+
+@[expose] public section
 
 /-! # Surface measure in the flat diagonal law
 

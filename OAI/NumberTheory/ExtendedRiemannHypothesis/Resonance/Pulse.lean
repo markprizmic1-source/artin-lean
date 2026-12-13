@@ -1,16 +1,21 @@
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Contract
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Integration.Digits
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Construct.Pulse
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Propagate.Low
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Propagate.Probe
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Tangent.Transfer
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Secant.Proof
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Seed.Localize
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Fan.Theorem
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Main
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Probes.Main
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Read.CostBounds
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.Theorem
+module
+
+public import Mathlib
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Contract
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Integration.Digits
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Construct.Pulse
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Propagate.Low
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Propagate.Probe
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Tangent.Transfer
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Secant.Proof
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Seed.Localize
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Fan.Theorem
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Main
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Probes.Main
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Read.CostBounds
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.Theorem
+
+@[expose] public section
 
 /-!
 # Pulse theorem

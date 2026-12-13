@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Pressure.TerminalVariational
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Pressure.TerminalVariational
+
+@[expose] public section
 
 namespace OAI
 

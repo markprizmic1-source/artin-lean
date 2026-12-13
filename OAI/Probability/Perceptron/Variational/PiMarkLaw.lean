@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.ProductMarkLaw
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.ProductMarkLaw
+
+@[expose] public section
 
 set_option maxHeartbeats 800000
 

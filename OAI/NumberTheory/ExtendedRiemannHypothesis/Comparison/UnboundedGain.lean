@@ -1,10 +1,15 @@
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.DigitCircuit
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.Gain
-import OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.UnboundedGain
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Read.FreeCost
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Digit
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Pulse
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Fan.Theorem
+module
+
+public import Mathlib
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.DigitCircuit
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.Gain
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.UnboundedGain
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Read.FreeCost
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Digit
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Pulse
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Fan.Theorem
+
+@[expose] public section
 
 /-!
 # Geometric side of the finite comparison

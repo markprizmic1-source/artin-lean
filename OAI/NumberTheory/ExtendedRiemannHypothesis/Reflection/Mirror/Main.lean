@@ -1,11 +1,16 @@
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Spec
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Bound
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.TwistMain
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityMain
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.FitUnfoldProof
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.FitAddProof
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.MeanWidth
-import OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.Existence
+module
+
+public import Mathlib
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Spec
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Bound
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.TwistMain
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityMain
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.FitUnfoldProof
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.FitAddProof
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.MeanWidth
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.Existence
+
+@[expose] public section
 
 /-!
 # The mirror bound

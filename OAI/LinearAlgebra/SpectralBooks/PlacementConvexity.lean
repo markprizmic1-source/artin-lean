@@ -1,6 +1,11 @@
-import Mathlib.Analysis.Convex.Hull
-import Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib
+public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! # Consequences of convexity of placed diagonal prices
 

@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.GaussianAverage
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.GaussianAverage
+
+@[expose] public section
 
 namespace OAI
 

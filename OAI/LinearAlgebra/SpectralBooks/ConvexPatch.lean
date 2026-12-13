@@ -1,5 +1,10 @@
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Topology.Order.LiminfLimsup
+module
+
+public import Mathlib
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Topology.Order.LiminfLimsup
+
+@[expose] public section
 
 /-! # Recovering a convex dilation profile from its one-sided slopes -/
 

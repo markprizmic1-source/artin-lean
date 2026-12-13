@@ -44,6 +44,10 @@ The statements, word for word those of formal-conjectures, are in `Challenge.lea
 OpenAI's ERH proof is a preprint (11 December 2026) and has not been refereed. Hooley's theorem is
 classical (C. Hooley, *On Artin's conjecture*, J. reine angew. Math. 225 (1967), 209–220).
 
+Every Lean source file uses the Lean module system (`module`), as Palomar requires; 86 OpenAI
+files that were plain files upstream were converted (module header, `public import`,
+`@[expose] public section`), with no change to any statement.
+
 ## Build
 
 ```

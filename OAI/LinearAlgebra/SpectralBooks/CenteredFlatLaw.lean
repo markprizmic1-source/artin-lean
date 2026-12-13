@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.SpectralBooks.EuclideanPrice
-import OAI.LinearAlgebra.SpectralBooks.FlatPatch
-import OAI.LinearAlgebra.SpectralBooks.MinkowskiDensity
-import OAI.LinearAlgebra.SpectralBooks.PatchContinuity
-import OAI.LinearAlgebra.SpectralBooks.PatchHull
-import OAI.LinearAlgebra.SpectralBooks.TangentProperties
+module
+
+public import Mathlib
+public import OAI.LinearAlgebra.SpectralBooks.EuclideanPrice
+public import OAI.LinearAlgebra.SpectralBooks.FlatPatch
+public import OAI.LinearAlgebra.SpectralBooks.MinkowskiDensity
+public import OAI.LinearAlgebra.SpectralBooks.PatchContinuity
+public import OAI.LinearAlgebra.SpectralBooks.PatchHull
+public import OAI.LinearAlgebra.SpectralBooks.TangentProperties
+
+@[expose] public section
 
 /-! # Diagonal prices in a convex Euclidean patch
 

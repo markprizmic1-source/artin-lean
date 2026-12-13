@@ -1,6 +1,11 @@
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Pages
-import OAI.NumberTheory.Transcendence.Tensor.Flat.Defs
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.MeanWidth
+module
+
+public import Mathlib
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Pages
+public import OAI.NumberTheory.Transcendence.Tensor.Flat.Defs
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.MeanWidth
+
+@[expose] public section
 
 noncomputable section
 

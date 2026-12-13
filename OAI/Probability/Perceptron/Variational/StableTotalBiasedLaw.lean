@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.StableMassKernel
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.StableMassKernel
+
+@[expose] public section
 
 namespace OAI
 

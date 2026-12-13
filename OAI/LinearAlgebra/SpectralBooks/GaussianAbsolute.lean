@@ -1,5 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Gamma
-import Mathlib.Probability.Distributions.Gaussian.Real
+module
+
+public import Mathlib
+public import Mathlib.MeasureTheory.Integral.Gamma
+public import Mathlib.Probability.Distributions.Gaussian.Real
+
+@[expose] public section
 
 /-! # Absolute first moment of the standard Gaussian -/
 

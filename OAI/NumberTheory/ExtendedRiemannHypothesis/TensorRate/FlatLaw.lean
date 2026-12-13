@@ -1,11 +1,16 @@
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.CopyLaw
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Space
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Patch
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Spectrum
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.CopyCost
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.MeanWidth
-import OAI.LinearAlgebra.SpectralBooks.FlatLaw
+module
+
+public import Mathlib
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.CopyLaw
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Space
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Patch
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Spectrum
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.CopyCost
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.MeanWidth
+public import OAI.LinearAlgebra.SpectralBooks.FlatLaw
+
+@[expose] public section
 
 /-!
 # Flat diagonal theorem

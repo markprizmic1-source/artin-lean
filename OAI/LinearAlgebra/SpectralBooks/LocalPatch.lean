@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.PatchIncrement
-import OAI.LinearAlgebra.SpectralBooks.WidthPartition
+module
+
+public import Mathlib
+public import OAI.LinearAlgebra.SpectralBooks.PatchIncrement
+public import OAI.LinearAlgebra.SpectralBooks.WidthPartition
+
+@[expose] public section
 
 /-!
 # Local comparison at a site of a convex Euclidean patch

@@ -1,10 +1,15 @@
-import OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.Laws
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Convexity
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Copy.Cost
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Entropy
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.FlatLaw
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Triangle
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.StrictComparison
+module
+
+public import Mathlib
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.Laws
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Convexity
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Copy.Cost
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Entropy
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.FlatLaw
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Triangle
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.StrictComparison
+
+@[expose] public section
 
 /-!
 # Unconditional spectral-space inputs

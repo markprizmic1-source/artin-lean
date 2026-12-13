@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.SpectralBooks.Width
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+module
+
+public import Mathlib
+public import OAI.LinearAlgebra.SpectralBooks.Width
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+
+@[expose] public section
 
 /-! # Support functions of Minkowski sums and continuity of Gaussian mean width -/
 

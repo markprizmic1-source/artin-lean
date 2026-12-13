@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Cascade.StableCascade
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Cascade.StableCascade
+
+@[expose] public section
 
 namespace OAI
 

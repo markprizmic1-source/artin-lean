@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.Trial
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.Trial
+
+@[expose] public section
 
 namespace OAI
 

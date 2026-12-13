@@ -1,7 +1,12 @@
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.WidthLaw
-import OAI.NumberTheory.Transcendence.Schanuel.CAT.Basic
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityCone
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityVertical
+module
+
+public import Mathlib
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.WidthLaw
+public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Basic
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityCone
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityVertical
+
+@[expose] public section
 
 /-!
 # Exchange forces separation

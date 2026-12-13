@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.Width
-import OAI.LinearAlgebra.SpectralBooks.GaussianAbsolute
+module
+
+public import Mathlib
+public import OAI.LinearAlgebra.SpectralBooks.Width
+public import OAI.LinearAlgebra.SpectralBooks.GaussianAbsolute
+
+@[expose] public section
 
 /-! # Gaussian mean width of segments and triangles -/
 

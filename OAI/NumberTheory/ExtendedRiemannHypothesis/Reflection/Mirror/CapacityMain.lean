@@ -1,9 +1,14 @@
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacitySpec
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.FitAddPoint
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.WidthLaw
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityExchange
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityContraction
+module
+
+public import Mathlib
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacitySpec
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.FitAddPoint
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.WidthLaw
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityExchange
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacityContraction
+
+@[expose] public section
 
 noncomputable section
 

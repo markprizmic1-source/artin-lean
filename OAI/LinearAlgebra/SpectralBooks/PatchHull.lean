@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.SpectralBooks.PatchPrice
+module
+
+public import Mathlib
+public import OAI.LinearAlgebra.SpectralBooks.PatchPrice
+
+@[expose] public section
 
 /-! # Finite convex hulls inside a patch
 

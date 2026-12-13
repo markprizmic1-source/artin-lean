@@ -1,4 +1,9 @@
-import Mathlib.Probability.Distributions.Gaussian.Multivariate
+module
+
+public import Mathlib
+public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+
+@[expose] public section
 
 /-! # Uniqueness of projections of a finite set in a Gaussian direction -/
 

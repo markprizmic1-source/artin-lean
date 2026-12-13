@@ -1,4 +1,9 @@
-import Mathlib.Analysis.Convex.Intrinsic
+module
+
+public import Mathlib
+public import Mathlib.Analysis.Convex.Intrinsic
+
+@[expose] public section
 
 /-! # Centering a Euclidean patch in its affine span -/
 

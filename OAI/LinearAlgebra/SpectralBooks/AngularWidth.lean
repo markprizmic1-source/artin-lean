@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.TriangleWidth
-import OAI.LinearAlgebra.SpectralBooks.WidthSphere
-import OAI.Probability.Perceptron.Sphere.GaussianPolar
+module
+
+public import Mathlib
+public import OAI.LinearAlgebra.SpectralBooks.TriangleWidth
+public import OAI.LinearAlgebra.SpectralBooks.WidthSphere
+public import OAI.Probability.Perceptron.Sphere.GaussianPolar
+
+@[expose] public section
 
 /-! # Gaussian and spherical forms of mean width -/
 

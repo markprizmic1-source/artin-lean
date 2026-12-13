@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Cascade.PoissonLaplace
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Cascade.PoissonLaplace
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.FocusedShapeProbability
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.FocusedShapeProbability
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,9 +1,14 @@
-import Mathlib.Probability.Distributions.Gaussian.Multivariate
-import Mathlib.RingTheory.Polynomial.Hermite.Gaussian
-import Mathlib.Probability.Distributions.Gaussian.Fernique
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Mathlib
+public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+public import Mathlib.RingTheory.Polynomial.Hermite.Gaussian
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
 
 /-! # Gaussian smoothing of the absolute projections in the triangle-density argument -/
 

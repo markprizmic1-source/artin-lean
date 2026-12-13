@@ -1,7 +1,12 @@
-import Mathlib.Analysis.Convex.Cone.Extension
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.ContinuousMap.Ordered
-import Mathlib.Algebra.Order.Module.PositiveLinearMap
+module
+
+public import Mathlib
+public import Mathlib.Analysis.Convex.Cone.Extension
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.ContinuousMap.Ordered
+public import Mathlib.Algebra.Order.Module.PositiveLinearMap
+
+@[expose] public section
 
 /-! # Decomposition of a real continuous functional into positive functionals -/
 

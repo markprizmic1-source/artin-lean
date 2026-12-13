@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.HeatTilt
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.HeatTilt
+
+@[expose] public section
 
 namespace OAI
 

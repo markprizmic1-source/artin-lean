@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.PatchPrice
-import OAI.LinearAlgebra.SpectralBooks.Increment
+module
+
+public import Mathlib
+public import OAI.LinearAlgebra.SpectralBooks.PatchPrice
+public import OAI.LinearAlgebra.SpectralBooks.Increment
+
+@[expose] public section
 
 /-! # Diagonal price inequalities on an embedded Euclidean patch
 

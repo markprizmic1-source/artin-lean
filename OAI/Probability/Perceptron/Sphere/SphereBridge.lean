@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.IntegrableProdConditionalSquare
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.IntegrableProdConditionalSquare
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Interpolation.FiniteOverlap
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Interpolation.FiniteOverlap
+
+@[expose] public section
 
 namespace OAI
 

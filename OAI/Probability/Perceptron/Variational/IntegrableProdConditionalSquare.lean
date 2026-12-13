@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.PiMarkLaw
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.PiMarkLaw
+
+@[expose] public section
 
 namespace OAI
 

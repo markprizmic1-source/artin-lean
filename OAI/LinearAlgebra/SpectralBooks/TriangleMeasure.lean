@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.TriangleDensity
-import OAI.LinearAlgebra.SpectralBooks.HemisphereMoments
-import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+module
+
+public import Mathlib
+public import OAI.LinearAlgebra.SpectralBooks.TriangleDensity
+public import OAI.LinearAlgebra.SpectralBooks.HemisphereMoments
+public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+
+@[expose] public section
 
 /-! # Hemisphere projections determined by triangle supports -/
 

@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Variational.StableLogIntensity
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Variational.StableLogIntensity
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Cascade.DecoratedWeightedTotal
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Cascade.DecoratedWeightedTotal
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 

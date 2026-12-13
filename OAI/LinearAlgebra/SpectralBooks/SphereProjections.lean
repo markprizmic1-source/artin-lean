@@ -1,4 +1,9 @@
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+module
+
+public import Mathlib
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+
+@[expose] public section
 
 /-! # Determining a sphere measure from half-line projections -/
 

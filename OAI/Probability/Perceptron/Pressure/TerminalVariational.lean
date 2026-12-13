@@ -1,5 +1,9 @@
-import Mathlib
-import OAI.Probability.Perceptron.Control.ControlDrift
+module
+
+public import Mathlib
+public import OAI.Probability.Perceptron.Control.ControlDrift
+
+@[expose] public section
 
 namespace OAI
 
