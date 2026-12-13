@@ -30,8 +30,8 @@ sources:
       - "Christopher Hooley"
     type: "article"
     location: "Journal fur die reine und angewandte Mathematik 225 (1967), 209-220"
-    relationship: "independently-proves"
-    note: "Proves Artin's conjecture assuming GRH for the Kummer fields; formalized by Niedzielski (FormalConjecturesProofs/)."
+    relationship: "adapts"
+    note: "Hooley proves Artin's conjecture assuming GRH for the Kummer fields Q(zeta_k, a^(1/k)). This submission does not reprove that argument: it uses Niedzielski's formalization of Hooley's conditional result (FormalConjecturesProofs/, PALOMAR-2026-12-09-000042), whose hypothesis HooleyHypothesis a is supplied by a separate formal proof (OpenAI's ERH, files under OAI/), giving the four statements unconditionally."
   - title: "The extended Riemann hypothesis for Dedekind zeta functions"
     authors:
       - "OpenAI"
